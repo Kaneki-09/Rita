@@ -37,7 +37,7 @@ const AllPosts = () => {
 
     return (
         <>
-            <button type="button" className="return-btn" onClick={() => navigate('/profile')}>＜</button>
+            <button type="button" className="return-btn" onClick={() => navigate('/')}>＜</button>
             <p>投稿一覧</p>
             {posts.map((post) => (
                 <div className='post' key={post.id}>

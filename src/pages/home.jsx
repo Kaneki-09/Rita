@@ -24,8 +24,8 @@ function Home() {
 
 
             {/* カテゴリー */}
-            <article className="category">
-                <span className="category-list">
+            <section className="category">
+                <article className="category-list">
                     {/* ↓ カテゴリーのアイコンとか ↓ */}
                     <Link to="/">
                         <div className="category-block"><img src="/tetudai.svg" alt="手伝う" />
@@ -47,15 +47,15 @@ function Home() {
                         <p>仮</p>
                     </div>
                     </Link>
-                </span>
-            </article>
+                </article>
+            </section>
         </header>
 
         <main className="main">
         {/* 募集リスト */}
-        <article className="service">
-            <span className="service-list">
-                <div className="service-block">
+        <section className="service">
+                <div className="service-list">
+                <article className="service-block">
                     <div className="service-img-wrap">
                         <p>お手伝い</p>
                         <img src="https://placehold.jp/127x94.png" alt="" />
@@ -65,8 +65,8 @@ function Home() {
                         <p>兵庫県大温泉町8k圏内</p>
                         <h2>¥800/30分</h2>
                     </div>
-                </div>
-                <div className="service-block">
+                </article>
+                <article className="service-block">
                     <div className="service-img-wrap">
                         <p>お手伝い</p>
                         <img src="https://placehold.jp/127x94.png" alt="dummy" />
@@ -76,8 +76,8 @@ function Home() {
                         <p>兵庫県大温泉町8k圏内</p>
                         <h2>¥800/30分</h2>
                     </div>
-                </div>
-                <div className="service-block">
+                </article>
+                <article className="service-block">
                     <div className="service-img-wrap">
                         <p>お手伝い</p>
                         <img src="https://placehold.jp/127x94.png" alt="dummy" />
@@ -87,8 +87,8 @@ function Home() {
                         <p>兵庫県大温泉町8k圏内</p>
                         <h2>¥800/30分</h2>
                     </div>
-                </div>
-                <div className="service-block">
+                </article>
+                <article className="service-block">
                     <div className="service-img-wrap">
                         <p>お手伝い</p>
                         <img src="https://placehold.jp/127x94.png" alt="dummy" />
@@ -98,8 +98,8 @@ function Home() {
                         <p>兵庫県大温泉町8k圏内</p>
                         <h2>¥800/30分</h2>
                     </div>
-                </div>
-                <div className="service-block">
+                </article>
+                <article className="service-block">
                     <div className="service-img-wrap">
                         <p>お手伝い</p>
                         <img src="https://placehold.jp/127x94.png" alt="dummy" />
@@ -109,8 +109,8 @@ function Home() {
                         <p>兵庫県大温泉町8k圏内</p>
                         <h2>¥800/30分</h2>
                     </div>
-                </div>
-                <div className="service-block">
+                </article>
+                <article className="service-block">
                     <div className="service-img-wrap">
                         <p>お手伝い</p>
                         <img src="https://placehold.jp/127x94.png" alt="dummy" />
@@ -120,9 +120,9 @@ function Home() {
                         <p>兵庫県大温泉町8k圏内</p>
                         <h2>¥800/30分</h2>
                     </div>
-                </div>
-            </span>
-        </article>
+                </article>
+            </div>
+        </section>
         </main>
 
         {/* フッター */}

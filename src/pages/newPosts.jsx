@@ -4,7 +4,7 @@ import { auth, db, storage } from "../config/firebase-config";
 import { ref as storageRef, uploadBytes, getDownloadURL } from "firebase/storage";
 import { useNavigate } from "react-router-dom";
 
-const NewPost = () => {
+const NewPosts = () => {
     const [title, setTitle] = useState("");
     const [content, setContent] = useState("");
     const [prices, setPrices] = useState("");
@@ -249,4 +249,4 @@ const NewPost = () => {
         );
 }
 
-export default NewPost;
+export default NewPosts;

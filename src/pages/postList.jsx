@@ -42,7 +42,7 @@ const PostList = () => {
 
   return (
     <>
-      <button type="button" className="return-btn" onClick={() => navigate('/profile')}>＜</button>
+      <button type="button" className="return-btn" onClick={() => navigate('/')}>＜</button>
       <p>検索</p>
       <input
         type="text"

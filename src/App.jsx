@@ -6,7 +6,7 @@ import Login from './pages/login';
 import Home from './pages/home';
 import Chat from './components/chat';
 import AllPosts from './pages/allPosts';
-import NewPost from './pages/NewPost';
+import NewPosts from './pages/newPosts';
 import PostList from './pages/postList';
 import Profile from './pages/profile';
 import './App.css';
@@ -22,7 +22,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/chat" element={<Chat />} />
             <Route path="/allPosts" element={<AllPosts />} />
-            <Route path="/newPost" element={<NewPost />} />
+            <Route path="/NewPost" element={<NewPosts />} />
             <Route path="/postList" element={<PostList />} />
             <Route path="/profile" element={<Profile />} />
           </Routes>
