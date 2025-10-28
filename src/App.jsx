@@ -1,13 +1,14 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import AuthCheck from './servives/authCheck';
+import AuthCheck from './services/authCheck';
 import Signup from './pages/signup';
 import Login from './pages/login';
 import Home from './pages/home';
 import Chat from './components/chat';
 import AllPosts from './pages/allPosts';
-import NewPost from './pages/newPosts';
+import NewPost from './pages/NewPost';
 import PostList from './pages/postList';
+import Profile from './pages/profile';
 import './App.css';
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
             <Route path="/allPosts" element={<AllPosts />} />
             <Route path="/newPost" element={<NewPost />} />
             <Route path="/postList" element={<PostList />} />
+            <Route path="/profile" element={<Profile />} />
           </Routes>
         </AuthCheck>
       </div>
