@@ -1,6 +1,6 @@
 import React from "react";
 import { useLocation } from "react-router-dom";
-import useGoogleAuth from "../servives/googleAuth";
+import useGoogleAuth from "../services/googleAuth";
 
 const GoogleSignIn = () => {
     const { signIn, loading, error } = useGoogleAuth();
