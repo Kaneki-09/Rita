@@ -1,69 +1,146 @@
 import React from 'react';
-import { signOut } from 'firebase/auth';
-import { auth } from '../config/firebase-config';
-import { Link, useNavigate } from 'react-router-dom';
-import useAuth from '../hooks/useAuth';
-import headerLogo from '../assets/logo.png';
-import searchBtn from '../assets/search.png';
+import { Link } from 'react-router-dom';
+import logo from '../assets/logo.png';
 import pin from '../assets/pin.png';
+import search from '../assets/search.png';
+
 
 function Home() {
-    const navigate = useNavigate();
-    const { user, loading } = useAuth(true);
-
-    if (loading) {
-        return <div>Loading...</div>;
-    }
-
-    async function handleLogout() {
-        try {
-            await signOut(auth);
-
-            navigate('/login');
-        } catch (error) {
-            console.error('Failed to log out:', error);
-        }
-    }
-
     return (<>
         <header className="header">
-            <div className="header__inner">
-                <div className="header__inner">
-                    <img src={headerLogo} alt="ロゴ" />
-                </div>
-                <img src={searchBtn} alt="検索" />
+            <div className="header-row">
+                <Link className="logo" to="/"><img src={logo} alt="りた" /></Link>
+
+                <Link to="/"><img src={search} alt="検索" />
+                    <p>検索</p>
+                </Link>
             </div>
+            {/* 検索 */}
+            <div className="search">
+                <img src={pin} alt="pin" />
+                <p>兵庫県 大温泉町</p>
+            </div>
+
+
+
+            {/* カテゴリー */}
+            <article className="category">
+                <span className="category-list">
+                    {/* ↓ カテゴリーのアイコンとか ↓ */}
+                    <Link to="/">
+                        <div className="category-block"><img src="/tetudai.svg" alt="手伝う" />
+                        <p>お手伝い</p>
+                    </div>
+                    </Link>
+                    <Link to="/">
+                        <div className="category-block"><img src="/sukiru.svg" alt="スキル" />
+                        <p>スキル</p>
+                    </div>
+                    </Link>
+                    <Link to="/">
+                        <div className="category-block"><img src="/kasidasi.svg" alt="kasidasi" />
+                        <p>貸し出し</p>
+                    </div>
+                    </Link>
+                    <Link to="/">
+                        <div className="category-block"><img src="/happa.svg" alt="仮" />
+                        <p>仮</p>
+                    </div>
+                    </Link>
+                </span>
+            </article>
         </header>
 
         <main className="main">
-            <div className="catagory">
-                <div className="place-search"><img src={pin} alt="ピン" /></div>
-            </div>
+        {/* 募集リスト */}
+        <article className="service">
+            <span className="service-list">
+                <div className="service-block">
+                    <div className="service-img-wrap">
+                        <p>お手伝い</p>
+                        <img src="https://placehold.jp/127x94.png" alt="" />
+                    </div>
+                    <div className="service-text">
+                        <h1>庭の草むしり（30分〜）</h1>
+                        <p>兵庫県大温泉町8k圏内</p>
+                        <h2>¥800/30分</h2>
+                    </div>
+                </div>
+                <div className="service-block">
+                    <div className="service-img-wrap">
+                        <p>お手伝い</p>
+                        <img src="https://placehold.jp/127x94.png" alt="dummy" />
+                    </div>
+                    <div className="service-text">
+                        <h1>庭の草むしり（30分〜）</h1>
+                        <p>兵庫県大温泉町8k圏内</p>
+                        <h2>¥800/30分</h2>
+                    </div>
+                </div>
+                <div className="service-block">
+                    <div className="service-img-wrap">
+                        <p>お手伝い</p>
+                        <img src="https://placehold.jp/127x94.png" alt="dummy" />
+                    </div>
+                    <div className="service-text">
+                        <h1>庭の草むしり（30分〜）</h1>
+                        <p>兵庫県大温泉町8k圏内</p>
+                        <h2>¥800/30分</h2>
+                    </div>
+                </div>
+                <div className="service-block">
+                    <div className="service-img-wrap">
+                        <p>お手伝い</p>
+                        <img src="https://placehold.jp/127x94.png" alt="dummy" />
+                    </div>
+                    <div className="service-text">
+                        <h1>庭の草むしり（30分〜）</h1>
+                        <p>兵庫県大温泉町8k圏内</p>
+                        <h2>¥800/30分</h2>
+                    </div>
+                </div>
+                <div className="service-block">
+                    <div className="service-img-wrap">
+                        <p>お手伝い</p>
+                        <img src="https://placehold.jp/127x94.png" alt="dummy" />
+                    </div>
+                    <div className="service-text">
+                        <h1>庭の草むしり（30分〜）</h1>
+                        <p>兵庫県大温泉町8k圏内</p>
+                        <h2>¥800/30分</h2>
+                    </div>
+                </div>
+                <div className="service-block">
+                    <div className="service-img-wrap">
+                        <p>お手伝い</p>
+                        <img src="https://placehold.jp/127x94.png" alt="dummy" />
+                    </div>
+                    <div className="service-text">
+                        <h1>庭の草むしり（30分〜）</h1>
+                        <p>兵庫県大温泉町8k圏内</p>
+                        <h2>¥800/30分</h2>
+                    </div>
+                </div>
+            </span>
+        </article>
         </main>
-        <div className="home-container">
-            <h2>Welcome to Your Dashboard!</h2>
-            <p>You are logged in as: {user?.email}</p>
 
-            <div className="chat-link">
-                <Link to='/chat'>Let's chat</Link>
-            </div>
+        {/* フッター */}
+        <footer className="footer">
+            <nav className="footer-nav">
+                <Link to="/" className="nav-item"><img src="/home.svg" alt="ホーム" className="icon-img" /></Link>
+                <Link to="/" className="nav-item"><img src="/karenda-.svg" alt="ホーム" className="icon-img" /></Link>
 
-            <div className="allposts-link">
-                <Link to='/allPosts'>See all posts</Link>
-            </div>
+                <div className="nav-center">
+                    <Link to='/newPost' className="add-btn"><img src="/puras.svg" alt="" /></Link>
+                </div>
 
-            <div className="newpost-link">
-                <Link to='/newPost'>Create a new post</Link>
-            </div>
-
-            <div className="postlist-link">
-                <Link to='/postList'>Your posts</Link>
-            </div>
-
-            <button onClick={handleLogout} className="logout-button" >
-                Log Out
-            </button>
-        </div>
+                <Link to="/chat" className="nav-item"><img src="/to-ku.svg" alt="ホーム" className="icon-img" /></Link>
+                <Link to='/profile' className="nav-item">
+                    <img src="/ningen.svg" alt="ホーム" className="icon-img" />
+                </Link>
+            </nav>
+        </footer>
     </>
     );
 }
