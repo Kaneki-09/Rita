@@ -12,7 +12,7 @@ const NewPost = () => {
     const [imagePreview, setImagePreview] = useState(null);
     const [time, setTime] = useState('');
     const [place, setPlace] = useState('');
-    const [dates, setDates] = useState('');
+    const [dates, setDates] = useState([]);
     const [dateInput, setDateInput] = useState('');
     const [detail, setDetail] = useState('');
     const [loading, setLoading] = useState(false);
@@ -126,7 +126,7 @@ const NewPost = () => {
             }
             setTime('');
             setPlace('');
-            setDates('');
+            setDates([]);
             setDateInput('');
             setDetail('');
             navigate('/allPosts');
@@ -141,7 +141,7 @@ const NewPost = () => {
         <>
             <div className="newPost">
                 <header className="header">
-                    <button type="button" className="home-button" onClick={() => navigate('/')}>＜</button>
+                    <button type="button" className="return-btn" onClick={() => navigate('/profile')}>＜</button>
                     <h1>お手伝いを依頼する</h1>
                 </header>
 
@@ -227,7 +227,7 @@ const NewPost = () => {
                         {dates.length > 0 && (
                             <ul>
                                 {dates.map((d, idx) => (
-                                    <li key={d}>
+                                    <li key={idx}>
                                         {d} <button type="button" onClick={() => handleRemoveDate(idx)}>削除</button>
                                     </li>
                                 ))}
@@ -249,4 +249,4 @@ const NewPost = () => {
         );
 }
 
-export default NewPost
+export default NewPost;
