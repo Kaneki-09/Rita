@@ -367,7 +367,7 @@ header .logo {
   ;
 }
 
-.category-blok {
+.category-block {
   text-align: center;
 }
 
@@ -379,7 +379,7 @@ header .logo {
 }
 
 
-.service-blok {
+.service-block {
   margin-right: 24px;
   margin-left: 21px;
   margin-bottom: 19px;
@@ -392,7 +392,6 @@ header .logo {
   position: relative;
   display: flex;
   justify-content: center;
-  align-items: center;
 }
 
 .service-img-wrap p {
@@ -403,8 +402,6 @@ header .logo {
   left: 50%;
   transform: translateX(-50%);
   border-radius: 6px;
-  font-size: 14px;
-  color: #333;
   z-index: 2;
   color: #000;
   font-family: Inter;
