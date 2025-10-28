@@ -4,7 +4,6 @@ import { auth, db } from '../config/firebase-config';
 import { collection, orderBy, limit, serverTimestamp, addDoc, query as firestoreQuery } from 'firebase/firestore';
 import { useNavigate } from 'react-router-dom';
 
-import { useAuthState } from 'react-firebase-hooks/auth';
 import { useCollectionData } from 'react-firebase-hooks/firestore';
 
 function Chat() {
