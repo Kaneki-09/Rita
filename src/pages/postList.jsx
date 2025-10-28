@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { collection, getDocs } from "firebase/firestore";
-import {db} from "../config/firebase-config";
+import { db } from "../config/firebase-config";
+import { useNavigate } from "react-router-dom";
 
 const PostList = () => {
   const [posts, setPosts] = useState([]);
   const [filteredPosts, setFilteredPosts] = useState([]);
   const [search, setSearch] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchPosts = async () => {
@@ -40,6 +42,7 @@ const PostList = () => {
 
   return (
     <>
+      <button type="button" className="return-btn" onClick={() => navigate('/profile')}>＜</button>
       <p>検索</p>
       <input
         type="text"
