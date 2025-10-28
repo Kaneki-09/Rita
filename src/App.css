@@ -1,3 +1,8 @@
+:root {
+  --footer-height: 80px;
+  /* フッターの高さに合わせて調整 */
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -8,6 +13,8 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
   background-color: #f4f4f4;
   line-height: 1.6;
+
+    padding-bottom: var(--footer-height);
 }
 
 img{
@@ -272,6 +279,214 @@ main::-webkit-scrollbar-thumb {
   border-radius: 50%;
 }
 
+
+/* Home Page Styles */
+header .logo {
+  width: 60px;
+  height: 66px;
+  flex-shrink: 0;
+  aspect-ratio: 10/11;
+}
+
+/* ヘッダーのロゴと検索を横並びに */
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* margin-top: 21px;
+  margin-left: 25px;
+  margin-bottom: 4px;
+  margin-right: 27px; */
+  margin: 21px 27px 4px 25px;
+}
+
+.header-row .logo {
+  margin-right: 8px;
+}
+
+.header-row .search-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 検索ボックス */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  margin: 10px 27px;
+  /* ヘッダーの左右パディングと合わせる */
+  /* border: 1px solid #272727; */
+  border-radius: 21px;
+  background-color: #EAEAEA;
+  color: #272727;
+  font-size: 12px;
+
+}
+
+/* .search 内の img と p の調整 */
+.search img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.search p {
+  margin: 0;
+  /* デフォルトの余白を消す */
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+.category {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.category-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin: 23px 52px 19px 52px;
+  color: #44679D;
+
+  font-family: Inter;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  ;
+}
+
+.category-blok {
+  text-align: center;
+}
+
+/* ここから募集リスト */
+.service {
+  padding-top: 25px;
+  padding-bottom: 25px;
+  background-color: #EFEFEF;
+}
+
+
+.service-blok {
+  margin-right: 24px;
+  margin-left: 21px;
+  margin-bottom: 19px;
+  background-color: #ffffff;
+  display: flex;
+}
+
+/* 文字を上に */
+.service-img-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.service-img-wrap p {
+  position: absolute;
+  top: 70px;
+  bottom: 4px;
+  /* 画像の上部に配置。調整可 */
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  font-size: 14px;
+  color: #333;
+  z-index: 2;
+  color: #000;
+  font-family: Inter;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.service-img-wrap img {
+  display: block;
+}
+
+.service-text {
+  padding-left: 12px;
+  color: #272727;
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  margin-top: 20px;
+  margin-right: 58px;
+}
+
+.service-text h1 {
+  font-size: 13px;
+}
+
+.service-text p {
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.service-text h2 {
+  font-size: 12px;
+}
+
+/* フッター */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #44679D;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 0;
+  z-index: 10;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+.nav-item {
+  color: #fffadc;
+  font-size: 28px;
+  text-decoration: none;
+}
+
+.add-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100px;
+  height: 100px;
+  background-color: #44679D;
+  border-radius: 50%;
+  border: 6px solid #44679D;
+  font-size: 56px;
+  color: #fffadc;
+  text-decoration: none;
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
 
@@ -303,5 +518,9 @@ main::-webkit-scrollbar-thumb {
   .auth-logo{
     width: 20%;
     margin-top: 120px;
+  }
+
+  .category-list{
+    gap: 42px;
   }
 }
