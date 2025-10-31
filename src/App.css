@@ -11,7 +11,7 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-  background-color: #f4f4f4;
+  background-color: #fff;
   line-height: 1.6;
 
     padding-bottom: var(--footer-height);
@@ -21,6 +21,23 @@ img{
   max-width:100%;
   height:auto;
   vertical-align: bottom;
+}
+
+main{
+  width: 100%;
+}
+
+/* Scrollbar Styling */
+main::-webkit-scrollbar {
+  width: 0.25rem;
+}
+
+main::-webkit-scrollbar-track {
+  background: #1e1e24;
+}
+
+main::-webkit-scrollbar-thumb {
+  background: #6649b8;
 }
 
 /* Auth containers */
@@ -68,6 +85,7 @@ h2 {
 input {
   width: 100%;
   padding: 0.75rem;
+  background: #F2F2F2;
   border: 1px solid #BEBEBE;
   border-radius: 6px;
   font-size: 1rem;
@@ -185,27 +203,6 @@ input:focus {
   background-color: #282535;
   padding-top: 60px;
   padding-bottom: 60px;
-}
-
-main {
-  padding: 1rem;
-  height: calc(100vh - 120px);
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Scrollbar Styling */
-main::-webkit-scrollbar {
-  width: 0.25rem;
-}
-
-main::-webkit-scrollbar-track {
-  background: #1e1e24;
-}
-
-main::-webkit-scrollbar-thumb {
-  background: #6649b8;
 }
 
 /* Chat Form */
@@ -413,6 +410,7 @@ header .logo {
 
 .service-img-wrap img {
   display: block;
+  object-fit: cover;
 }
 
 .service-text {
@@ -458,6 +456,7 @@ header .logo {
   align-items: center;
   width: 100%;
   position: relative;
+  gap: 30px;
 }
 
 .nav-item {
@@ -484,8 +483,108 @@ header .logo {
   transform: translateX(-50%);
 }
 
+.btn-right{
+  margin-right: 10px;
+}
+
+.btn-left{
+  margin-left: 10px;
+}
+
+/* お手伝いを依頼する */
+.newPost{
+  display: flex;
+  width: 80%;
+  margin:25px auto 130px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.newPost__header{
+  margin: 0 auto 52px;
+  display: flex;
+  align-items: center;
+  gap: 70px;
+}
+
+.newPost__header h1{
+    color: #272727;
+    font-family: Inter;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.post-form{
+      width: 100%;
+      margin: 0 auto;
+      overflow-y: auto;
+}
+
+label{
+    display: inline-block;
+    color: #272727;
+    font-family: Inter;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin-top: 40px;
+}
+
+select{
+  margin: 40px 0 40px 50px;
+  padding: 8px;
+  text-align: center;
+}
+
+textarea{
+  width: 328px;
+  height: 93px;
+  background: #F2F2F2;
+}
+
+input[type="number"]{
+    width: 86px;
+    height: 33px;
+}
+
+input[type="date"]{
+    width: 158px;
+    height: 33px;
+}
+
+small{
+    color: #272727;
+    font-family: Inter;
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+button[type="submit"]{
+  display: block;
+  margin: 60px auto 0;
+  width: 173px;
+  height: 49px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  border: none;
+  background: #44679D;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
+  main{
+    max-width: 100%;
+    width: 336px;
+  }
 
   .chat-container,
   .chat-container header,
@@ -519,5 +618,15 @@ header .logo {
 
   .category-list{
     gap: 42px;
+  }
+
+  .service{
+    max-width: 390px;
+      width: 100%;
+  }
+
+  /* newPost */
+  .newPost{
+    width: 336px;
   }
 }
