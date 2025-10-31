@@ -129,13 +129,13 @@ function Home() {
         <footer className="footer">
             <nav className="footer-nav">
                 <Link to="/" className="nav-item"><img src="/home.svg" alt="ホーム" className="icon-img" /></Link>
-                <Link to="/" className="nav-item"><img src="/karenda-.svg" alt="ホーム" className="icon-img" /></Link>
+                <Link to="/" className="nav-item btn-right"><img src="/karenda-.svg" alt="ホーム" className="icon-img" /></Link>
 
                 <div className="nav-center">
-                    <Link to='/newPost' className="add-btn"><img src="/puras.svg" alt="" /></Link>
+                    <Link to='/newPosts' className="add-btn"><img src="/puras.svg" alt="" /></Link>
                 </div>
 
-                <Link to="/chat" className="nav-item"><img src="/to-ku.svg" alt="ホーム" className="icon-img" /></Link>
+                <Link to="/chat" className="nav-item btn-left"><img src="/to-ku.svg" alt="ホーム" className="icon-img" /></Link>
                 <Link to='/profile' className="nav-item">
                     <img src="/ningen.svg" alt="ホーム" className="icon-img" />
                 </Link>

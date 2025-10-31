@@ -140,109 +140,117 @@ const NewPosts = () => {
     return (
         <>
             <div className="newPost">
-                <header className="header">
+                <div className="newPost__header">
                     <button type="button" className="return-btn" onClick={() => navigate('/profile')}>＜</button>
                     <h1>お手伝いを依頼する</h1>
-                </header>
+                </div>
 
-                <main className="post-form">
-                    <form onSubmit={onSubmit}>
-                    <label htmlFor="post-image">画像</label>
-                    <input
-                        type="file"
-                        id="post-image"
-                        name="post-image"
-                        accept="image/png, image/jpeg, image/jpg"
-                        onChange={handleFileChange}
-                    />
-                    {imagePreview && <img src={imagePreview} alt="Preview" />}
-                    {error && <div className="error">{error}</div>}
-                        {/* タイトルを選択式に変更 */}
-                        <select
-                        value={title}
-                        onChange={(e) => setTitle(e.target.value)}
-                        required
-                        >
-                        <option value="">タイトルを選択してください</option>
-                        <option value="草むしり">草むしり</option>
-                        <option value="お使い">お使い</option>
-                        <option value="家事お手伝い">家事お手伝い</option>
-                        </select>
-
+                <main>
+                    <div className="post-form">
+                        <form onSubmit={onSubmit}>
+                            <label htmlFor="post-image">画像</label>
+                            <br />
                         <input
-                        type="text"
-                        value={content}
-                        placeholder="内容"
-                            onChange={(e) => setContent(e.target.value)}
-                            required
+                            type="file"
+                            id="post-image"
+                            name="post-image"
+                            accept="image/png, image/jpeg, image/jpg"
+                            onChange={handleFileChange}
                         />
-
-                        <label htmlFor="time">時間
-                            <input
-                                id="time"
-                                type="number"
-                                value={time}
-                                onChange={(e) => setTime(e.target.value)}
-                                min="0"
-                                step="1"
-                                placeholder="例: 30"
-                                required
-                            /> 分~
-                        </label>
-
-                        <label htmlFor="place">住所
-                            <input
-                                id="place"
-                                type="text"
-                                value={place}
-                                onChange={(e) => setPlace(e.target.value)}
+                        {imagePreview && <img src={imagePreview} alt="Preview" />}
+                            {error && <div className="error">{error}</div>}
+                            <br />
+                            {/* タイトルを選択式に変更 */}
+                            <select
+                            value={title}
+                            onChange={(e) => setTitle(e.target.value)}
+                            required
+                            >
+                            <option value="">タイトルを選択してください</option>
+                            <option value="草むしり">草むしり</option>
+                            <option value="お使い">お使い</option>
+                            <option value="家事お手伝い">家事お手伝い</option>
+                            </select>
+                            <br />
+                            <textarea
+                            type="text"
+                            value={content}
+                            placeholder="内容"
+                                onChange={(e) => setContent(e.target.value)}
                                 required
                             />
-                            <small>※応募詳細には町までの表示となります。確定後パートナーのみに公開されます。</small>
-                        </label>
-
-                        <label htmlFor="price">報酬
-                            <input
-                                id="price"
-                                type="number"
-                                value={prices}
-                                placeholder="金額を入力してください"
-                                onChange={(e) => setPrices(e.target.value)}
-                                step="1"
-                                min="0"
-                            /> / (時間)分
-                        </label>
-
-                        <div className="dates-group">
-                            <label htmlFor="dateInput">日程（複数選択可）</label>
-                            <div style={{display:'flex', gap:8, alignItems:'center'}}>
+                            <br />
+                            <label htmlFor="time">時間</label> <br />
                                 <input
-                                    id="dateInput"
-                                        type="date"
-                                        value={dateInput}
-                                        onChange={(e) => setDateInput(e.target.value)}
-                                />
-                                <button type="button" onClick={handleAddDate}>追加</button>
+                                    id="time"
+                                    type="number"
+                                    value={time}
+                                    onChange={(e) => setTime(e.target.value)}
+                                    min="0"
+                                    step="1"
+                                    placeholder="例: 30分"
+                                    required
+                                /> <span>分~</span> <br />
+                            <label htmlFor="place">住所</label>
+                            <br />
+                                <input
+                                    id="place"
+                                    type="text"
+                                    value={place}
+                                    onChange={(e) => setPlace(e.target.value)}
+                                    required
+                            />
+                            <br />
+                            <small>※応募詳細には町までの表示となります。確定後パートナーのみに公開されます。</small>
+                            <br />
+                            <label htmlFor="price">報酬</label>
+                            <br />
+                                <input
+                                    id="price"
+                                    type="number"
+                                    value={prices}
+                                    placeholder=""
+                                    onChange={(e) => setPrices(e.target.value)}
+                                    step="1"
+                                    min="0"
+                            /> / (時間)分
+                            <br />
+                            <small>金額を入力してください</small>
+                            <br />
+                            <div className="dates-group">
+                                <label htmlFor="dateInput">日程（複数選択可）</label>
+                                <br />
+                                <div style={{display:'flex', gap:8, alignItems:'center'}}>
+                                    <input
+                                        id="dateInput"
+                                            type="date"
+                                            value={dateInput}
+                                            onChange={(e) => setDateInput(e.target.value)}
+                                    />
+                                    <button type="button" onClick={handleAddDate}>追加</button>
+                                </div>
+                            {dates.length > 0 && (
+                                <ul>
+                                    {dates.map((d, idx) => (
+                                        <li key={idx}>
+                                            {d} <button type="button" onClick={() => handleRemoveDate(idx)}>削除</button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
                             </div>
-                        {dates.length > 0 && (
-                            <ul>
-                                {dates.map((d, idx) => (
-                                    <li key={idx}>
-                                        {d} <button type="button" onClick={() => handleRemoveDate(idx)}>削除</button>
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
-                        </div>
-
-                        <label htmlFor="detail">詳細
+                            <br />
+                            <label htmlFor="detail">詳細</label>
+                            <br />
                             <textarea name="detail" id="detail" value={detail} onChange={(e) => setDetail(e.target.value)}></textarea>
-                        </label>
-
-                        <button type="submit" disabled={loading}>
-                            {loading ? "投稿中..." : "投稿"}
-                        </button>
-                    </form>
+                            <br />
+                            <small>例）軍手の貸し出し可能です。</small>
+                            <br />
+                            <button type="submit" disabled={loading}>
+                                {loading ? "依頼中..." : "依頼する"}
+                            </button>
+                        </form>
+                    </div>
                 </main>
             </div>
             </>

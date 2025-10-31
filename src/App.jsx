@@ -22,7 +22,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/chat" element={<Chat />} />
             <Route path="/allPosts" element={<AllPosts />} />
-            <Route path="/NewPost" element={<NewPosts />} />
+            <Route path="/newPosts" element={<NewPosts />} />
             <Route path="/postList" element={<PostList />} />
             <Route path="/profile" element={<Profile />} />
           </Routes>

@@ -1,7 +1,15 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../config/firebase-config";
 import { useNavigate } from "react-router-dom";
+
+const toDisplayTime = (time) => {
+  if (!time) return "N/A";
+
+  const date = typeof time?.toDate === "function" ? time.toDate() : newDate(time);
+  if (isNaN(date.getTimea())) return "N/A";
+  return date.toLocaleString();
+}
 
 const PostList = () => {
   const [posts, setPosts] = useState([]);
@@ -17,24 +25,24 @@ const PostList = () => {
         ...doc.data(),
       }));
       setPosts(data);
-      setFilteredPosts(data); // 初期状態では全件表示
+      setFilteredPosts(data);
     };
     fetchPosts();
   }, []);
 
-  // 🔍 検索ボタンを押したら実行
+  // 🔍 検索処理
   const handleSearch = () => {
     const keyword = search.toLowerCase();
-    const results = posts.filter(
-      (post) =>
-        post.title.toLowerCase().includes(keyword) ||
-        post.content.toLowerCase().includes(keyword) ||
-        (post.tags && post.tags.some(tag => tag.toLowerCase().includes(keyword)))
-    );
+    const results = posts.filter((post) => {
+      const title = (post.title || "").toString().toLowerCase();
+      const content = (post.content || "").toString().toLowerCase();
+      const tagsMatch = Array.isArray(post.tags) && post.tags.some((tag) => (tag || "").toString().toLowerCase().includes(keyword));
+      return title.includes(keyword) || content.includes(keyword) || tagsMatch;
+    });
     setFilteredPosts(results);
   };
 
-  // 🔄 リセット（全件表示に戻す）
+  // 🔄 リセット処理
   const handleReset = () => {
     setFilteredPosts(posts);
     setSearch("");
@@ -56,10 +64,10 @@ const PostList = () => {
       <p>投稿一覧</p>
       {filteredPosts.map((post) => (
         <div key={post.id}>
-          <p>タイトル：{post.title}</p>
-              <p>内容：{post.content}</p>
-              <p>タグ:{post.tags}</p>
-          <p>投稿日：{new Date(post.created_at).toLocaleString()}</p>
+          <p>タイトル：{post.title ?? "なし"}</p>
+              <p>内容：{post.content ?? "なし"}</p>
+              <p>タグ:{Array.isArray(post.tags) ? post.tags.join(', ') : (post.tags ?? "なし")}</p>
+          <p>投稿日：{toDisplayTime(post.created_at)}</p>
           <hr />
         </div>
       ))}

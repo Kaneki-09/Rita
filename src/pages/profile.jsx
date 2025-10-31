@@ -37,7 +37,7 @@ function Profile() {
             </div>
 
             <div className="newpost-link">
-                <Link to='/newPost'>Create a new post</Link>
+                <Link to='/newPosts'>Create a new post</Link>
             </div>
 
             <div className="postlist-link">
@@ -49,24 +49,22 @@ function Profile() {
             </button>
             </div>
 
-                    {/* フッター */}
-                    <footer className="footer">
-                        <nav className="footer-nav">
-                            <Link to="/" className="nav-item"><img src="/home.svg" alt="ホーム" className="icon-img" /></Link>
-                            <button type="button" className="nav-item" aria-label="calendar" onClick={(e) => e.preventDefault()}>
-                                <img src="/karenda-.svg" alt="ホーム" className="icon-img" />
-                            </button>
+        {/* フッター */}
+        <footer className="footer">
+            <nav className="footer-nav">
+                <Link to="/" className="nav-item"><img src="/home.svg" alt="ホーム" className="icon-img" /></Link>
+                <Link to="/" className="nav-item btn-right"><img src="/karenda-.svg" alt="ホーム" className="icon-img" /></Link>
 
-                            <div className="nav-center">
-                                <Link to='/newPost' className="add-btn"><img src="/puras.svg" alt="" /></Link>
-                            </div>
+                <div className="nav-center">
+                    <Link to='/newPosts' className="add-btn"><img src="/puras.svg" alt="" /></Link>
+                </div>
 
-                            <Link to="/chat" className="nav-item"><img src="/to-ku.svg" alt="ホーム" className="icon-img" /></Link>
-                            <Link to='/profile' className="nav-item">
-                                <img src="/ningen.svg" alt="ホーム" className="icon-img" />
-                            </Link>
-                        </nav>
-                    </footer>
+                <Link to="/chat" className="nav-item btn-left"><img src="/to-ku.svg" alt="ホーム" className="icon-img" /></Link>
+                <Link to='/profile' className="nav-item">
+                    <img src="/ningen.svg" alt="ホーム" className="icon-img" />
+                </Link>
+            </nav>
+        </footer>
         </>
     )
 }
