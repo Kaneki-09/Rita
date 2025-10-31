@@ -246,7 +246,7 @@ const NewPosts = () => {
                             <br />
                             <small>例）軍手の貸し出し可能です。</small>
                             <br />
-                            <button type="submit" disabled={loading}>
+                            <button type="submit" className="request-btn" disabled={loading}>
                                 {loading ? "依頼中..." : "依頼する"}
                             </button>
                         </form>

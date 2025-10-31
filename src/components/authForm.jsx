@@ -107,7 +107,7 @@ function AuthForm({ mode }) {
                         </div>
                     )}
 
-                    <button disabled={formLoading} type="submit" className="submit-button">
+                    <button disabled={formLoading} type="submit" className="submit-btn">
                         {formLoading ? mode === 'signup' ? '登録中...' : 'ログイン中...' : mode === 'signup' ? '新規登録' : 'ログイン'}
                     </button>
 
@@ -126,6 +126,14 @@ function AuthForm({ mode }) {
             <p className="or-text">または</p>
 
             <GoogleSignIn />
+
+            <button className="line-btn">
+                {mode === 'signup' ? (<>LINEで新規登録</>) : (<>LINEでログイン</>)}
+            </button>
+
+            <button className="apple-btn">
+                {mode === 'signup' ? (<>Appleでサインイン</>) : (<>Appleでサインイン</>)}
+            </button>
         </div>
     );
 }
