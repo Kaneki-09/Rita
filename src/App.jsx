@@ -7,8 +7,10 @@ import Home from './pages/home';
 import Chat from './components/chat';
 import AllPosts from './pages/allPosts';
 import NewPosts from './pages/newPosts';
-import PostList from './pages/postList';
+import PostContent from './pages/postContent';
 import Profile from './pages/profile';
+import PostList from './components/PostList';
+import PostItem from './components/postItem';
 import './App.css';
 
 function App() {
@@ -22,9 +24,12 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/chat" element={<Chat />} />
             <Route path="/allPosts" element={<AllPosts />} />
+            <Route path="/allPosts/:category" element={<AllPosts />} />
             <Route path="/newPosts" element={<NewPosts />} />
-            <Route path="/postList" element={<PostList />} />
+            <Route path="/postContent" element={<PostContent />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/postlist" element={<PostList />} />
+            <Route path="/postitem" element={<PostItem />} />
           </Routes>
         </AuthCheck>
       </div>
