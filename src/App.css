@@ -396,7 +396,7 @@ header .logo {
   margin-left: auto;
 }
 
-.category-list {
+.category-list, .category-tabs {
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -411,7 +411,7 @@ header .logo {
   ;
 }
 
-.category-block {
+.category-block,.category-btn {
   text-align: center;
 }
 
@@ -624,6 +624,40 @@ small{
   border-radius: 6px;
 
   cursor: pointer;
+}
+
+/* POSTS　*/
+.post-list{
+  display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+}
+
+.post-card{
+  background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+}
+
+.post-image img{
+  width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+}
+
+.post-image .no-image{
+  background: #f3f3f3;
+      height: 160px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #aaa;
 }
 
 /* Responsive Design */
