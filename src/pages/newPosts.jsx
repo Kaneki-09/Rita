@@ -19,6 +19,13 @@ const NewPosts = () => {
     const [error, setError] = useState(null);
     const navigate = useNavigate();
 
+    const categoryMap = {
+        "お手伝いを依頼する": "お手伝い",
+        "スキルを提供する": "スキル",
+        "物・スペースを貸し出す": "貸し出し",
+        "仮": "仮",
+    };
+
     useEffect(() => {
         return () => {
             if (imagePreview) {
@@ -105,6 +112,7 @@ const NewPosts = () => {
             }
 
             await addDoc(collection(db, "posts"), {
+                category: categoryMap[title] || title, // Add the category key
                 title,
                 content,
                 price: priceNumber,
@@ -167,9 +175,10 @@ const NewPosts = () => {
                             required
                             >
                             <option value="">タイトルを選択してください</option>
-                            <option value="草むしり">草むしり</option>
-                            <option value="お使い">お使い</option>
-                            <option value="家事お手伝い">家事お手伝い</option>
+                            <option value="お手伝い">お手伝いを依頼する</option>
+                            <option value="スキルを提供する">スキルを提供する</option>
+                            <option value="物・スペースを貸し出す">物・スペースを貸し出す</option>
+                            <option value="仮">仮</option>
                             </select>
                             <br />
                             <textarea

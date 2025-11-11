@@ -1,68 +1,54 @@
-import React, { useEffect, useState } from 'react';
-import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
-import { auth, db } from '../config/firebase-config';
-import { useNavigate } from 'react-router-dom';
-
-const getStrTime = (time) => {
-    if (!time) return 'N/A';
-    // Firestore Timestamp has toDate(), otherwise accept number/string
-    const date = typeof time?.toDate === 'function' ? time.toDate() : new Date(time);
-    return `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()} ${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}:${String(date.getSeconds()).padStart(2,'0')}`;
-}
+import React, { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { collection, query, where, orderBy, onSnapshot } from "firebase/firestore";
+import { db } from "../config/firebase-config";
+import PostList from "../components/PostList";
+import Category from "../components/Category";
 
 const AllPosts = () => {
-    const [posts, setPosts] = useState([]);
-    const navigate = useNavigate();
+  const { category } = useParams();
+  const navigate = useNavigate();
+  const [posts, setPosts] = useState([]);
 
-    useEffect(() => {
-        console.log('currentUser', auth.currentUser);
-        const q = query(collection(db, 'posts'), orderBy('created_at', 'desc'));
-        const unsubscribe = onSnapshot(q, (snapshot) => {
-            setPosts(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
-        }, (err) => {
-            console.error('Failed to load posts:', err);
-        });
+  useEffect(() => {
+    let q;
 
-        return () => unsubscribe();
-    }, []);
-
-    const fmtPrice = (p) => {
-        if (p == null) return "なし";
-        try {
-            return new Intl.NumberFormat('ja-JP', { style: 'currency', currency: 'JPY' }).format(p);
-        } catch {
-            return String(p);
-        }
+    if (category) {
+      q = query(
+        collection(db, "posts"),
+        where("category", "==", decodeURIComponent(category)),
+        orderBy("created_at", "desc")
+      );
+    } else {
+      q = query(collection(db, "posts"), orderBy("created_at", "desc"));
     }
 
-    return (
-        <>
-            <button type="button" className="return-btn" onClick={() => navigate('/')}>＜</button>
-            <p>投稿一覧</p>
-            {posts.map((post) => (
-                <div className='post' key={post.id}>
-                    <div className="show-image">
-                        {post.image ? <img src={post.image} alt="post" style={{maxWidth:200}} /> : "画像: なし"}
-                    </div>
-                    <div className='title'>
-                        タイトル：{post.title}
-                    </div>
-                    <div className='content'>
-                        内容：{post.content}
-                    </div>
-                    <div className='time'>
-                        時間:{post.time}分~
-                    </div>
-                    <div className='price'>
-                        金額：{fmtPrice(post.price)}
-                    </div>
-                    <div className='created_at'>
-                        投稿日：{getStrTime(post.created_at)}
-                    </div>
-                </div>
-            ))}
-        </>
+    const unsubscribe = onSnapshot(
+      q,
+      (snapshot) => {
+        const postData = snapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        setPosts(postData);
+      },
+      (err) => console.error("Failed to fetch posts:", err)
     );
-}
+
+    return () => unsubscribe();
+  }, [category]);
+
+  return (
+    <div className="all-posts-page">
+      <button type="button" className="return-btn" onClick={() => navigate("/profile")}>
+        ＜
+      </button>
+
+      <h1>投稿一覧</h1>
+      <Category />
+      <PostList posts={posts} />
+    </div>
+  );
+};
 
 export default AllPosts;

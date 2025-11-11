@@ -41,7 +41,7 @@ function Profile() {
             </div>
 
             <div className="postlist-link">
-                <Link to='/postList'>Your posts</Link>
+                <Link to='/postContent'>Your posts</Link>
             </div>
 
             <button onClick={handleLogout} className="logout-button" >

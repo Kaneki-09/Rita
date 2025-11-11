@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import logo from '../assets/logo.png';
 import pin from '../assets/pin.png';
 import search from '../assets/search.png';
+import Category from '../components/Category';
 
 
 function Home() {
@@ -24,31 +25,7 @@ function Home() {
 
 
             {/* カテゴリー */}
-            <section className="category">
-                <article className="category-list">
-                    {/* ↓ カテゴリーのアイコンとか ↓ */}
-                    <Link to="/">
-                        <div className="category-block"><img src="/tetudai.svg" alt="手伝う" />
-                        <p>お手伝い</p>
-                    </div>
-                    </Link>
-                    <Link to="/">
-                        <div className="category-block"><img src="/sukiru.svg" alt="スキル" />
-                        <p>スキル</p>
-                    </div>
-                    </Link>
-                    <Link to="/">
-                        <div className="category-block"><img src="/kasidasi.svg" alt="kasidasi" />
-                        <p>貸し出し</p>
-                    </div>
-                    </Link>
-                    <Link to="/">
-                        <div className="category-block"><img src="/happa.svg" alt="仮" />
-                        <p>仮</p>
-                    </div>
-                    </Link>
-                </article>
-            </section>
+            <Category />
         </header>
 
         <main className="main">
