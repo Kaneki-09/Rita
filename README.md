@@ -1,3 +1,3 @@
 # Rita
 
-##The app is in progess
+## The app is in progess
