@@ -72,7 +72,14 @@ function ChatMessage(props) {
     const messageClass = uid === auth.currentUser.uid ? 'sent' : 'received';
 
     return (<div className={`message ${messageClass}`}>
-        <img src={photoURL || 'https://api.adorable.io/avatars/23/abott@adorable.png'} alt="User avatar" />
+        {photoURL ?(
+            <img src={photoURL} alt="" />
+        ) : (
+            <div style={{ width: 40, height: 40, borderRadius: "50%", background: "#6b4f3f", color: "#fff", display: "grid", placeItems: "center" }}>
+                {uid.slice(0, 1).toUpperCase()}
+            </div>
+        ) 
+        }
         <p>{text}</p>
     </div>)
 }
