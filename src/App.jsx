@@ -11,6 +11,7 @@ import PostContent from './pages/postContent';
 import Profile from './pages/profile';
 import PostList from './components/PostList';
 import PostItem from './components/postItem';
+import PostDetail from './pages/postDetail';
 import './App.css';
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/postlist" element={<PostList />} />
             <Route path="/postitem" element={<PostItem />} />
+            <Route path="/posts/:id" element={<PostDetail />} />
           </Routes>
         </AuthCheck>
       </div>
