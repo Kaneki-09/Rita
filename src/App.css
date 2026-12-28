@@ -611,6 +611,94 @@ small{
     line-height: normal;
 }
 
+/* REQUEST CARD（投稿一覧のカード） */
+.request-card {
+  display: flex;
+  gap: 12px;
+  margin: 0 16px 14px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  color: #272727;
+  text-decoration: none;
+}
+.request-card img,
+.request-noimage {
+  width: 110px;
+  height: 90px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+}
+/* 画像がない時のプレースホルダー（カテゴリ名を表示） */
+.request-noimage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef2f8;
+  color: #4a68a0;
+  font-size: 12px;
+  font-weight: 700;
+}
+.request-body h2 {
+  font-size: 14px;
+  margin: 6px 0 4px;
+}
+.request-body p {
+  font-size: 11px;
+  color: #777;
+  margin: 0 0 6px;
+}
+.request-body strong {
+  font-size: 13px;
+}
+/* カテゴリのラベル（一覧と詳細で共通） */
+.request-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #4a68a0;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* REQUEST DETAIL（投稿詳細ページ） */
+.request-detail { 
+  padding: 16px;
+}
+.request-detail img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+.request-detail h1 {
+  font-size: 18px;
+  margin: 10px 0 14px;
+}
+.detail-row {
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+.detail-row span {
+  display: inline-block;
+  width: 72px;
+  color: #777;
+}
+.request-contact {
+  display: block;
+  margin-top: 20px;
+  padding: 12px;
+  text-align: center;
+  background: #4a68a0;
+  color: #fff;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
 .request-btn{
   display: block;
   margin: 60px auto 0;
