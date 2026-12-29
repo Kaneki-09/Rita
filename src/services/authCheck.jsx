@@ -30,15 +30,16 @@ function AuthCheck({ children }) {
     }
   }, []);
 
-  const isAuthRoute = ["/login", "/signup"].includes(location.pathname);
+  const isAuthRoute = ["/login", "/signup", "/reset"].includes(location.pathname);
 
   if (loading || isCheckingRedirect) {
     return <div className="loading-container">Loading...</div>;
   }
 
-  if (user && isAuthRoute) return <Navigate to="/" replace />;
+  // After logging in, return to the page the person originally asked for.
+  if (user && isAuthRoute) return <Navigate to={location.state?.from?.pathname ?? "/"} replace />;
 
-  if (!user && !isAuthRoute) return <Navigate to="/login" replace />;
+  if (!user && !isAuthRoute) return <Navigate to="/login" state={{ from: location }} replace />;
 
   return children;
 }
