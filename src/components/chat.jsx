@@ -1,87 +1,116 @@
 import React, { useState, useRef, useEffect } from 'react';
-
+import { useNavigate, useParams } from 'react-router-dom';
 import { auth, db } from '../config/firebase-config';
-import { collection, orderBy, limit, serverTimestamp, addDoc, query as firestoreQuery } from 'firebase/firestore';
-import { useNavigate } from 'react-router-dom';
-
-import { useCollectionData } from 'react-firebase-hooks/firestore';
+import {
+    collection, doc, addDoc, updateDoc,
+    query, orderBy, limit, serverTimestamp,
+} from 'firebase/firestore';
+import { useCollectionData, useDocumentData } from 'react-firebase-hooks/firestore';
 
 function Chat() {
     const navigate = useNavigate();
-
-    const handleHomeClick = () => {
-        navigate('/');
-    }
+    const { chatId } = useParams();   //  from the route /chat/:chatId
+    const [chat] = useDocumentData(doc(db, 'chats', chatId));   //  for the title in the header
 
     return (
         <div className="chat-container">
-            <header>
-                <button className="home-button" onClick={handleHomeClick}>◀︎</button>
-                <h1>⚛️🔥💬</h1>
+            <header className="chat-header">
+                <button type="button" className="return-btn" aria-label="戻る" onClick={() => navigate('/chat')}>＜</button>
+                <h1>{chat?.postTitle || 'チャット'}</h1>
             </header>
-            <section>
-                <ChatRoom />
-            </section>
+            <ChatRoom chatId={chatId} />
         </div>
-    )
+    );
 }
 
-function ChatRoom() {
-    const dummy = useRef();
-    const messagesRef = collection(db, 'messages');
-    const queryMessages = firestoreQuery(messagesRef, orderBy('createdAt'), limit(25));
+function ChatRoom({ chatId }) {
+    const bottomRef = useRef();
+    const messagesRef = collection(db, 'chats', chatId, 'messages');
 
-    const [messages] = useCollectionData(queryMessages, { idField: 'id' });
+    // Ask for the NEWEST 50 messages (descending). Ascending + limit(50) would
+    // return the OLDEST 50, and new messages would vanish once the chat grew.
+    const [latest] = useCollectionData(
+        query(messagesRef, orderBy('createdAt', 'desc'), limit(50)),
+        { idField: 'id' }
+    );
+    // Reverse so the newest message sits at the bottom, like a normal chat.
+    const messages = latest ? [...latest].reverse() : [];
 
-    const [formValue, setFormValue] = useState('');
+    const [text, setText] = useState('');
 
     const sendMessage = async (e) => {
         e.preventDefault();
+        const body = text.trim();
+        if (!body) return;
+        setText('');
 
         const { uid, photoURL } = auth.currentUser;
 
-        await addDoc(messagesRef, {
-            text: formValue,
-            createdAt: serverTimestamp(),
-            uid,
-            photoURL
-        })
+        try {
+            await addDoc(messagesRef, {
+                text: body,
+                uid,
+                photoURL: photoURL ?? null,
+                // serverTimestamp() becomes the server's time. Until then Firestore
+                // uses an estimate, so the message still shows in the right place.
+                createdAt: serverTimestamp(),
+            });
 
-        setFormValue('');
-    }
+            // Keep the chat summary current: the inbox shows these two fields.
+            await updateDoc(doc(db, 'chats', chatId), {
+                lastMessage: body,
+                updatedAt: serverTimestamp(),
+            });
+        } catch (err) {
+            console.error('Failed to send message:', err);
+            setText(body);   //  give the text back so nothing is lost
+        }
+    };
 
+    // Scroll to the newest message whenever the list changes.
     useEffect(() => {
-        dummy.current?.scrollIntoView({ behavior: 'smooth' });
-    }, [messages]);
+        bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, [latest]);
 
-    return (<>
-        <main>
-            {messages && messages.map(msg => <ChatMessage key={msg.id} message={msg} />)}
-            <span ref={dummy}></span>
-        </main>
+    return (
+        <>
+            <main className="chat-messages">
+                {latest && messages.length === 0 && (
+                    <p className="chat-empty">最初のメッセージを送ってみましょう。</p>
+                )}
+                {messages.map((msg) => <ChatMessage key={msg.id} message={msg} />)}
+                <span ref={bottomRef}></span>
+            </main>
 
-        <form className="send-message" onSubmit={sendMessage}>
-            <input value={formValue} onChange={(e) => setFormValue(e.target.value)} placeholder="say something nice" />
-            <button type="submit" disabled={!formValue} >🕊️</button>
-        </form>
-    </>)
+            <form className="send-message" onSubmit={sendMessage}>
+                <input
+                    value={text}
+                    onChange={(e) => setText(e.target.value)}
+                    placeholder="メッセージを入力"
+                    aria-label="メッセージ"
+                />
+                <button type="submit" disabled={!text.trim()} aria-label="送信">送信</button>
+            </form>
+        </>
+    );
 }
 
-function ChatMessage(props) {
-    const { text, uid, photoURL } = props.message;
+function ChatMessage({ message }) {
+    const { text, uid, photoURL } = message;
+    // The CSS decides the side (left or right) from this class name.
     const messageClass = uid === auth.currentUser.uid ? 'sent' : 'received';
 
-    return (<div className={`message ${messageClass}`}>
-        {photoURL ?(
-            <img src={photoURL} alt="" />
-        ) : (
-            <div style={{ width: 40, height: 40, borderRadius: "50%", background: "#6b4f3f", color: "#fff", display: "grid", placeItems: "center" }}>
-                {uid.slice(0, 1).toUpperCase()}
-            </div>
-        ) 
-        }
-        <p>{text}</p>
-    </div>)
+    return (
+        <div className={`message ${messageClass}`}>
+            {photoURL ? (
+                <img src={photoURL} alt="" />
+            ) : (
+                // No profile photo: show the first letter of the user id instead.
+                <div className="avatar">{uid.slice(0, 1).toUpperCase()}</div>
+            )}
+            <p>{text}</p>
+        </div>
+    );
 }
 
 export default Chat;
