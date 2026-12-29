@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { auth, db, storage } from "../config/firebase-config";
-import { ref as storageRef, uploadBytes, getDownloadURL } from "firebase/storage";
+import { auth } from "../config/firebase-config";
 import { useNavigate } from "react-router-dom";
+import { createPost } from '../services/posts';
+import PageHeader from '../components/PageHeader';
 
 const NewPosts = () => {
     const [title, setTitle] = useState("");
@@ -19,12 +19,6 @@ const NewPosts = () => {
     const [error, setError] = useState(null);
     const navigate = useNavigate();
 
-    const categoryMap = {
-        "お手伝いを依頼する": "お手伝い",
-        "スキルを提供する": "スキル",
-        "物・スペースを貸し出す": "貸し出し",
-        "仮": "仮",
-    };
 
     useEffect(() => {
         return () => {
@@ -81,11 +75,11 @@ const NewPosts = () => {
         setError(null);
 
         if (!auth.currentUser) {
-            setError("You must be logged in to create a post.");
+            setError("ログインが必要です。");
             return;
         }
 
-        const priceNumber = parseFloat(prices);
+        const priceNumber = parseInt(prices, 10);
         if (isNaN(priceNumber)) {
             setError("価格は数値で入力してください。");
             return;
@@ -99,59 +93,22 @@ const NewPosts = () => {
 
         setLoading(true);
         try {
-            let imageUrl = null;
-            if (imageFile) {
-                const fileRef = storageRef(storage, `posts/${auth.currentUser.uid}/${Date.now()}_${imageFile.name}`);
-                try {
-                    await uploadBytes(fileRef, imageFile);
-                    imageUrl = await getDownloadURL(fileRef);
-                } catch (uploadErr) {
-                    console.error("Storage upload error:", uploadErr.code, uploadErr.message, uploadErr);
-                    throw uploadErr;
-                }
-            }
-
-            await addDoc(collection(db, "posts"), {
-                category: categoryMap[title] || title, // Add the category key
-                title,
-                content,
-                price: priceNumber,
-                image: imageUrl,
-                time:min,
-                place,
-                dates,
-                detail,
-                created_at: serverTimestamp(),
-                authorId: auth.currentUser.uid,
-            });
-            setTitle('');
-            setContent('');
-            setPrices('');
-            setImageFile(null);
-            if (imagePreview) {
-                URL.revokeObjectURL(imagePreview);
-                setImagePreview(null);
-            }
-            setTime('');
-            setPlace('');
-            setDates([]);
-            setDateInput('');
-            setDetail('');
+            await createPost(
+                { type: title, content, price: priceNumber, imageFile, time: min, place, dates, detail },
+                auth.currentUser
+            )
             navigate('/allPosts');
         } catch (err) {
-            console.log(err);
-            setError("Failed to create post.");
+            console.error(err);
+            setError("投稿できませんでした。もう一度お試しください。");
         } finally {
             setLoading(false);
         }
     };
     return (
         <>
+            <PageHeader title="依頼を作成する" />
             <div className="newPost">
-                <div className="newPost__header">
-                    <button type="button" className="return-btn" onClick={() => navigate('/profile')}>＜</button>
-                    <h1>お手伝いを依頼する</h1>
-                </div>
 
                 <main>
                     <div className="post-form">

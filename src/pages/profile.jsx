@@ -3,70 +3,71 @@ import { signOut } from 'firebase/auth';
 import { auth } from '../config/firebase-config';
 import { Link, useNavigate } from 'react-router-dom';
 import useAuth from '../hooks/useAuth';
+import useMyPosts from '../hooks/useMyPosts';
+import Footer from '../components/Footer';
+
+// Rows of the dashboard menu: [link, label, small hint]
+const MENU = [
+    ['/myPosts', '自分の投稿', '投稿した依頼を見る・削除する'],
+    ['/newPosts', '依頼を作成する', '新しいお手伝いやスキルを投稿'],
+    ['/allPosts', '投稿一覧', 'みんなの依頼を見る'],
+    ['/chat', 'チャット', 'やり取りの一覧'],
+];
 
 function Profile() {
-        const navigate = useNavigate();
-    const { user, loading } = useAuth(true);
+    const navigate = useNavigate();
+    const { user, loading } = useAuth();
+    const { posts: myPosts } = useMyPosts();
 
     if (loading) {
-        return <div>Loading...</div>;
+        return <p className="empty-note">読み込み中...</p>;
     }
 
-        async function handleLogout() {
+    async function handleLogout() {
         try {
             await signOut(auth);
-
             navigate('/login');
         } catch (error) {
             console.error('Failed to log out:', error);
         }
-        }
+    }
+
+    const name = user?.displayName || user?.email || '';
 
     return (
         <>
-                    <div className="home-container">
-            <h2>Welcome to Your Dashboard!</h2>
-            <p>You are logged in as: {user?.email}</p>
-
-            <div className="chat-link">
-                <Link to='/chat'>Let's chat</Link>
-            </div>
-
-            <div className="allposts-link">
-                <Link to='/allPosts'>See all posts</Link>
-            </div>
-
-            <div className="newpost-link">
-                <Link to='/newPosts'>Create a new post</Link>
-            </div>
-
-            <div className="postlist-link">
-                <Link to='/postContent'>Your posts</Link>
-            </div>
-
-            <button onClick={handleLogout} className="logout-button" >
-                Log Out
-            </button>
-            </div>
-
-        {/* フッター */}
-        <footer className="footer">
-            <nav className="footer-nav">
-                <Link to="/" className="nav-item"><img src="/home.svg" alt="ホーム" className="icon-img" /></Link>
-                <Link to="/" className="nav-item btn-right"><img src="/karenda-.svg" alt="ホーム" className="icon-img" /></Link>
-
-                <div className="nav-center">
-                    <Link to='/newPosts' className="add-btn"><img src="/puras.svg" alt="" /></Link>
-                </div>
-
-                <Link to="/chat" className="nav-item btn-left"><img src="/to-ku.svg" alt="ホーム" className="icon-img" /></Link>
-                <Link to='/profile' className="nav-item">
-                    <img src="/ningen.svg" alt="ホーム" className="icon-img" />
+            <section className="profile-top">
+                {user?.photoURL ? (
+                    <img className="profile-avatar" src={user.photoURL} alt="" />
+                ) : (
+                    <div className="profile-avatar">{name.slice(0, 1).toUpperCase()}</div>
+                )}
+                <h1>{name}</h1>
+                {user?.displayName && <p>{user.email}</p>}
+                <Link to="/myPosts" className="profile-stat">
+                    <strong>{myPosts.length}</strong>
+                    <span>投稿</span>
                 </Link>
-            </nav>
-        </footer>
+            </section>
+
+            <section className="profile-menu">
+                {MENU.map(([to, label, hint]) => (
+                    <Link key={to} to={to} className="menu-row">
+                        <span>
+                            <strong>{label}</strong>
+                            <small>{hint}</small>
+                        </span>
+                        <span aria-hidden="true">›</span>
+                    </Link>
+                ))}
+                <button type="button" onClick={handleLogout} className="logout-button">
+                    ログアウト
+                </button>
+            </section>
+
+            <Footer />
         </>
-    )
+    );
 }
 
 export default Profile;

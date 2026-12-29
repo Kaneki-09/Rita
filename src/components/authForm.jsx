@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { auth } from '../config/firebase-config';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import GoogleSignIn from './googleSignIn';
 import appLogo from '../assets/logo.png';
+import { authErrorMessage } from '../services/authErrors';
 
 function AuthForm({ mode }) {
     const [email, setEmail] = useState('');
@@ -12,21 +13,14 @@ function AuthForm({ mode }) {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [error, setError] = useState('');
     const [formLoading, setFormLoading] = useState(false);
-    const navigate = useNavigate();
-    const [user, authLoading] = useAuthState(auth);
-
-    useEffect(() => {
-        if (user) {
-            navigate('/');
-        }
-    }, [user, navigate]);
+    const [, authLoading] = useAuthState(auth);
 
     async function handleSubmit(e) {
         e.preventDefault();
         setError('');
 
         if (mode === 'signup' && password !== confirmPassword) {
-            return setError('Passwords do not match');
+            return setError('パスワードが一致しません。');
         }
 
         try {
@@ -37,22 +31,7 @@ function AuthForm({ mode }) {
                 await signInWithEmailAndPassword(auth, email, password);
             }
         } catch (error) {
-            let errorMessage = mode === 'signup' ? 'Failed to create an account' : 'Failed to log in';
-
-            switch (error.code) {
-                case 'auth/email-already-in-use':
-                    errorMessage = 'Email already exists';
-                    break;
-                case 'auth/weak-password':
-                    errorMessage = 'Password should be at least 6 characters';
-                    break;
-                case 'auth/invalid-credentials':
-                    errorMessage = 'Invalid email or password';
-                    break;
-                default:
-                    errorMessage = error.message;
-            }
-            setError(errorMessage);
+            setError(authErrorMessage(error.code, mode));
         } finally {
             setFormLoading(false);
         }

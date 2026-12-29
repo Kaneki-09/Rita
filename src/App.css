@@ -33,11 +33,11 @@ main::-webkit-scrollbar {
 }
 
 main::-webkit-scrollbar-track {
-  background: #1e1e24;
+  background: transparent;
 }
 
 main::-webkit-scrollbar-thumb {
-  background: #6649b8;
+  background: #c5cde0;
 }
 
 /* Auth containers */
@@ -220,110 +220,6 @@ input:focus {
   color: white;
 }
 
-/* Chat Container */
-.chat-container {
-  max-width: 728px;
-  margin: 0 auto;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.chat-container header {
-  background-color: #181717;
-  height: 60px;
-  padding: 0 1rem;
-  color: white;
-  position: fixed;
-  width: 100%;
-  max-width: 728px;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 1000;
-  box-sizing: border-box;
-}
-
-.chat-container section {
-  flex: 1;
-  background-color: #282535;
-  padding-top: 60px;
-  padding-bottom: 60px;
-}
-
-/* Chat Form */
-.send-message {
-  height: 60px;
-  position: fixed;
-  bottom: 0;
-  background-color: #181717;
-  width: 100%;
-  max-width: 728px;
-  display: flex;
-  padding: 0.5rem;
-}
-
-.send-message input {
-  flex: 1;
-  font-size: 1rem;
-  padding: 0 0.5rem;
-  background-color: #3a3a3a;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  margin-right: 0.5rem;
-}
-
-.send-message button {
-  width: 20%;
-  background-color: #383a8f;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  font-size: 1rem;
-}
-
-.send-message button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Messages */
-.message {
-  display: flex;
-  align-items: flex-start;
-  margin-bottom: 0.5rem;
-}
-
-.message.sent {
-  flex-direction: row-reverse;
-}
-
-.message p {
-  max-width: 500px;
-  padding: 0.75rem 1rem;
-  border-radius: 20px;
-  margin: 0 0.5rem;
-}
-
-.sent p {
-  background-color: #0b93f6;
-  color: white;
-}
-
-.received p {
-  background-color: #e5e5ea;
-  color: #333;
-}
-
-.message img {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-}
-
-
 /* Home Page Styles */
 header .logo {
   width: 60px;
@@ -422,13 +318,15 @@ header .logo {
   background-color: #EFEFEF;
 }
 
-
 .service-block {
   margin-right: 24px;
   margin-left: 21px;
   margin-bottom: 19px;
   background-color: #ffffff;
   display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
 /* 文字を上に */
@@ -461,6 +359,8 @@ header .logo {
 }
 
 .service-text {
+  flex: 1;
+  min-width: 0;
   padding-left: 12px;
   color: #272727;
   font-family: Inter;
@@ -473,6 +373,11 @@ header .logo {
 
 .service-text h1 {
   font-size: 13px;
+  /* long titles stop at two lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .service-text p {
@@ -482,6 +387,19 @@ header .logo {
 
 .service-text h2 {
   font-size: 12px;
+  text-align: left;   /* the global h2 rule centers text */
+  margin: 4px 0 0;
+}
+
+/* 投稿カード（<a>として使う場合のリセット） */
+a.service-block {
+  display: flex;
+  background-color: #ffffff;
+  text-decoration: none;
+  color: #272727;
+}
+a.service-block:hover {
+  text-decoration: none;
 }
 
 /* フッター */
@@ -538,121 +456,106 @@ header .logo {
   margin-left: 10px;
 }
 
-/* お手伝いを依頼する */
+/* 依頼を作成する（フォーム） */
 .newPost{
-  display: flex;
-  width: 80%;
-  margin:25px auto 130px;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.newPost__header{
-  margin: 0 auto 52px;
-  display: flex;
-  align-items: center;
-  gap: 70px;
-}
-
-.newPost__header h1{
-    color: #272727;
-    font-family: Inter;
-    font-size: 20px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: normal;
+  width: 90%;
+  max-width: 520px;
+  margin: 8px auto 130px;
 }
 
 .post-form{
-      width: 100%;
-      margin: 0 auto;
-      overflow-y: auto;
+  width: 100%;
+}
+
+.post-form form > br{
+  display: none;   /* spacing now comes from the rules below, not <br> */
 }
 
 label{
-    display: inline-block;
-    color: #272727;
-    font-family: Inter;
-    font-size: 15px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-    margin-top: 40px;
+  display: block;
+  color: #272727;
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 22px;
+  margin-bottom: 6px;
 }
 
-select{
-  margin: 40px 0 40px 50px;
-  padding: 8px;
-  text-align: center;
+select,
+textarea{
+  width: 100%;
+  padding: 0.75rem;
+  background: #F2F2F2;
+  border: 1px solid #BEBEBE;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  margin: 22px 0 0;
 }
 
 textarea{
-  width: 328px;
-  height: 93px;
-  background: #F2F2F2;
+  min-height: 100px;
+  resize: vertical;
 }
 
 input[type="number"]{
-    width: 86px;
-    height: 33px;
+  width: 110px;
 }
 
 input[type="date"]{
-    width: 158px;
-    height: 33px;
+  width: 170px;
+}
+
+.post-form img{
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.post-form .error{
+  margin-top: 12px;
+  padding: 0.6rem 0.75rem;
+  border-radius: 6px;
+  background: #ffebee;
+  color: #c62828;
+  font-size: 14px;
+}
+
+.dates-group ul{
+  list-style: none;
+  margin-top: 8px;
+}
+
+.dates-group li{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.post-form button[type="button"]{
+  padding: 6px 14px;
+  border: 1px solid #44679D;
+  border-radius: 999px;
+  background: #fff;
+  color: #44679D;
+  cursor: pointer;
 }
 
 small{
-    color: #272727;
-    font-family: Inter;
-    font-size: 9px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
+  display: block;
+  margin-top: 4px;
+  color: #666;
+  font-family: Inter;
+  font-size: 11px;
+  font-weight: 400;
 }
 
-/* REQUEST CARD（投稿一覧のカード） */
-.request-card {
-  display: flex;
-  gap: 12px;
-  margin: 0 16px 14px;
-  padding: 12px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-  color: #272727;
-  text-decoration: none;
-}
-.request-card img,
-.request-noimage {
-  width: 110px;
-  height: 90px;
-  flex-shrink: 0;
-  object-fit: cover;
-  border-radius: 8px;
-}
-/* 画像がない時のプレースホルダー（カテゴリ名を表示） */
-.request-noimage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #eef2f8;
-  color: #4a68a0;
-  font-size: 12px;
-  font-weight: 700;
-}
-.request-body h2 {
-  font-size: 14px;
-  margin: 6px 0 4px;
-}
-.request-body p {
-  font-size: 11px;
-  color: #777;
-  margin: 0 0 6px;
-}
-.request-body strong {
-  font-size: 13px;
-}
 /* カテゴリのラベル（一覧と詳細で共通） */
 .request-badge {
   display: inline-block;
@@ -690,13 +593,21 @@ small{
 }
 .request-contact {
   display: block;
+  width: 100%;
   margin-top: 20px;
   padding: 12px;
   text-align: center;
   background: #4a68a0;
   color: #fff;
+  border: 0;
   border-radius: 999px;
   text-decoration: none;
+  cursor: pointer;
+}
+.request-delete {
+  background: #fff;
+  color: #c0392b;
+  border: 1px solid #c0392b;
 }
 
 .request-btn{
@@ -714,40 +625,6 @@ small{
   cursor: pointer;
 }
 
-/* POSTS　*/
-.post-list{
-  display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-}
-
-.post-card{
-  background: #fff;
-      border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      transition: transform 0.2s;
-}
-
-.post-image img{
-  width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 10px;
-}
-
-.post-image .no-image{
-  background: #f3f3f3;
-      height: 160px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #aaa;
-}
-
 /* Responsive Design */
 @media (max-width: 768px) {
   main{
@@ -755,20 +632,10 @@ small{
     width: 100%;
   }
 
-  .chat-container,
-  .chat-container header,
-  .send-message {
-    max-width: 100%;
-  }
-
   .auth-container,
   .home-container {
     margin: 1rem;
     width: calc(100% - 2rem);
-  }
-
-  .send-message button {
-    padding: 0.5rem;
   }
 
     .auth-form {
@@ -793,9 +660,464 @@ small{
     max-width: 768px;
       width: 100%;
   }
+}
+/* ===== 共通パーツ ===== */
 
-  /* newPost */
-  .newPost{
-    width: 336px;
-  }
+/* Inner-page header: back button + title */
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.page-header h1 {
+  font-family: Inter;
+  font-size: 18px;
+  font-weight: 700;
+  color: #272727;
+}
+
+.return-btn {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: #EAEAEA;
+  color: #44679D;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.return-btn:hover {
+  background: #dfe5ef;
+}
+
+.empty-note {
+  padding: 32px 16px;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+.success-message {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  padding: 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Keyboard users can see where they are */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #44679D;
+  outline-offset: 2px;
+}
+
+/* Search page */
+.search-bar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #fff;
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-primary,
+.btn-ghost {
+  padding: 0 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  border: none;
+  background: #44679D;
+  color: #fff;
+}
+
+.btn-ghost {
+  border: 1px solid #BEBEBE;
+  background: #fff;
+  color: #444;
+}
+
+/* Detail page: values grouped in one card */
+.detail-card {
+  margin-top: 8px;
+  padding: 14px 16px;
+  background: #f6f8fc;
+  border-radius: 12px;
+}
+
+.detail-card:empty {
+  display: none;
+}
+
+/* ===== マイページ（ダッシュボード） ===== */
+.profile-top {
+  position: relative;
+  padding: 32px 16px 56px;
+  background: #44679D;
+  color: #fffadc;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  border: 3px solid #fffadc;
+  background: #fff;
+  color: #44679D;
+  font-size: 34px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  object-fit: cover;
+}
+
+.profile-top h1 {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.profile-top p {
+  font-size: 13px;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+.profile-stat {
+  position: absolute;
+  left: 50%;
+  bottom: -28px;
+  transform: translateX(-50%);
+  min-width: 140px;
+  padding: 10px 24px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  color: #272727;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-stat strong {
+  font-size: 22px;
+  color: #44679D;
+  line-height: 1.2;
+}
+
+.profile-stat span {
+  font-size: 12px;
+}
+
+.profile-menu {
+  max-width: 560px;
+  margin: 48px auto 0;
+  padding: 0 16px 24px;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  color: #272727;
+  text-decoration: none;
+}
+
+.menu-row strong {
+  display: block;
+  font-size: 15px;
+}
+
+.menu-row small {
+  margin-top: 2px;
+}
+
+.menu-row > span:last-child {
+  font-size: 22px;
+  color: #44679D;
+}
+
+.logout-button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid #c0392b;
+  border-radius: 999px;
+  background: #fff;
+  color: #c0392b;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ===== チャット（明るい配色） ===== */
+.avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #44679D;
+  color: #fff;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* Inbox row */
+.chat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 16px 10px;
+  padding: 12px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  color: #272727;
+  text-decoration: none;
+}
+
+.chat-row-text {
+  min-width: 0;
+}
+
+.chat-row-text h2 {
+  font-size: 14px;
+  text-align: left;
+  margin: 0;
+  color: #272727;
+}
+
+.chat-row-text p {
+  font-size: 12px;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Conversation: fills the screen; only the message list scrolls */
+.chat-container {
+  position: fixed;
+  inset: 0;
+  max-width: 728px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: #f1f4f9;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #44679D;
+  color: #fff;
+}
+
+.chat-header h1 {
+  font-size: 16px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chat-header .return-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 12px;
+}
+
+.chat-empty {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  margin-top: 24px;
+}
+
+.message {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.message.sent {
+  flex-direction: row-reverse;
+}
+
+.message img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.message .avatar {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
+
+.message p {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.sent p {
+  background: #44679D;
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.received p {
+  background: #fff;
+  color: #272727;
+  border: 1px solid #e1e6ef;
+  border-bottom-left-radius: 4px;
+}
+
+.send-message {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid #e1e6ef;
+}
+
+.send-message input {
+  flex: 1;
+  min-width: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+}
+
+.send-message button {
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: #44679D;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.send-message button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* 投稿カード（縦型）：写真が上、情報が下 */
+.service-list {
+  display: grid;
+  /* one column on phones, more column when there is room */
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0n 16px;
+}
+
+.service-block {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+a.service-block:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+.service-img-wrap {
+  position: relative;
+  display: block;
+}
+
+.service-img-wrap img,
+.service-noimage {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  background: #e3e8f1;
+}
+
+/* category label on top of the photo */
+.service-img-wrap p {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  bottom:auto;
+  transform: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #44679D;
+  font-size: 11px;
+}
+
+.serivce-text {
+  margin: 0;
+  padding: 12px 14px 14px;
+}
+
+.service-text h1 {
+  font-size: 15px;
+}
+
+.service-text p {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #666;
+}
+
+.service-text h2 {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #44679D;
 }

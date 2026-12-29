@@ -4,120 +4,40 @@ import logo from '../assets/logo.png';
 import pin from '../assets/pin.png';
 import search from '../assets/search.png';
 import Category from '../components/Category';
-
+import PostList from '../components/PostList';
+import Footer from '../components/Footer';
+import usePosts from '../hooks/usePosts';
 
 function Home() {
+    const { posts, loading } = usePosts({ max: 10 });   //  latest 10 requests
+
     return (<>
         <header className="header">
             <div className="header-row">
                 <Link className="logo" to="/"><img src={logo} alt="りた" /></Link>
 
-                <Link to="/"><img src={search} alt="検索" />
+                <Link to="/postContent" className="search-link"><img src={search} alt="" />
                     <p>検索</p>
                 </Link>
             </div>
             {/* 検索 */}
             <div className="search">
-                <img src={pin} alt="pin" />
+                <img src={pin} alt="" />
                 <p>兵庫県 大温泉町</p>
             </div>
-
-
 
             {/* カテゴリー */}
             <Category />
         </header>
 
         <main className="main">
-        {/* 募集リスト */}
-        <section className="service">
-                <div className="service-list">
-                <article className="service-block">
-                    <div className="service-img-wrap">
-                        <p>お手伝い</p>
-                        <img src="https://placehold.jp/127x94.png" alt="" />
-                    </div>
-                    <div className="service-text">
-                        <h1>庭の草むしり（30分〜）</h1>
-                        <p>兵庫県大温泉町8k圏内</p>
-                        <h2>¥800/30分</h2>
-                    </div>
-                </article>
-                <article className="service-block">
-                    <div className="service-img-wrap">
-                        <p>お手伝い</p>
-                        <img src="https://placehold.jp/127x94.png" alt="dummy" />
-                    </div>
-                    <div className="service-text">
-                        <h1>庭の草むしり（30分〜）</h1>
-                        <p>兵庫県大温泉町8k圏内</p>
-                        <h2>¥800/30分</h2>
-                    </div>
-                </article>
-                <article className="service-block">
-                    <div className="service-img-wrap">
-                        <p>お手伝い</p>
-                        <img src="https://placehold.jp/127x94.png" alt="dummy" />
-                    </div>
-                    <div className="service-text">
-                        <h1>庭の草むしり（30分〜）</h1>
-                        <p>兵庫県大温泉町8k圏内</p>
-                        <h2>¥800/30分</h2>
-                    </div>
-                </article>
-                <article className="service-block">
-                    <div className="service-img-wrap">
-                        <p>お手伝い</p>
-                        <img src="https://placehold.jp/127x94.png" alt="dummy" />
-                    </div>
-                    <div className="service-text">
-                        <h1>庭の草むしり（30分〜）</h1>
-                        <p>兵庫県大温泉町8k圏内</p>
-                        <h2>¥800/30分</h2>
-                    </div>
-                </article>
-                <article className="service-block">
-                    <div className="service-img-wrap">
-                        <p>お手伝い</p>
-                        <img src="https://placehold.jp/127x94.png" alt="dummy" />
-                    </div>
-                    <div className="service-text">
-                        <h1>庭の草むしり（30分〜）</h1>
-                        <p>兵庫県大温泉町8k圏内</p>
-                        <h2>¥800/30分</h2>
-                    </div>
-                </article>
-                <article className="service-block">
-                    <div className="service-img-wrap">
-                        <p>お手伝い</p>
-                        <img src="https://placehold.jp/127x94.png" alt="dummy" />
-                    </div>
-                    <div className="service-text">
-                        <h1>庭の草むしり（30分〜）</h1>
-                        <p>兵庫県大温泉町8k圏内</p>
-                        <h2>¥800/30分</h2>
-                    </div>
-                </article>
-            </div>
-        </section>
+            {/* 募集リスト */}
+            <section className="service">
+                <PostList posts={posts} loading={loading} />
+            </section>
         </main>
 
-        {/* フッター */}
-        <footer className="footer">
-            <nav className="footer-nav">
-                <Link to="/" className="nav-item"><img src="/home.svg" alt="ホーム" className="icon-img" /></Link>
-                <Link to="/" className="nav-item btn-right"><img src="/karenda-.svg" alt="ホーム" className="icon-img" /></Link>
-
-                <div className="nav-center">
-                    <Link to='/newPosts' className="add-btn"><img src="/puras.svg" alt="" /></Link>
-                </div>
-
-                <Link to="/chat" className="nav-item btn-left"><img src="/to-ku.svg" alt="ホーム" className="icon-img" /></Link>
-                <Link to='/profile' className="nav-item">
-                    <img src="/ningen.svg" alt="ホーム" className="icon-img" />
-                </Link>
-            </nav>
-        </footer>
+        <Footer />
     </>
     );
 }
