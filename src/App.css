@@ -10,20 +10,21 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   background-color: #fff;
   line-height: 1.6;
 
-    padding-bottom: var(--footer-height);
+  padding-bottom: var(--footer-height);
 }
 
-img{
-  max-width:100%;
-  height:auto;
+img {
+  max-width: 100%;
+  height: auto;
   vertical-align: bottom;
 }
 
-main{
+main {
   width: 100%;
 }
 
@@ -61,23 +62,23 @@ h2 {
   margin-bottom: 1rem;
 }
 
-.auth-switch{
+.auth-switch {
   margin-bottom: 3rem;
   text-align: center;
 }
 
-.or-text{
+.or-text {
   margin-bottom: 3.125rem;
   border-right: 1px solid #272727;
   text-align: center;
 }
 
 /* Logo */
-.auth-logo{
+.auth-logo {
   width: 9%;
   margin: 150px auto 0;
 }
-.auth-logo img{
+.auth-logo img {
   width: 100%;
 }
 
@@ -85,8 +86,8 @@ h2 {
 input {
   width: 100%;
   padding: 0.75rem;
-  background: #F2F2F2;
-  border: 1px solid #BEBEBE;
+  background: #f2f2f2;
+  border: 1px solid #bebebe;
   border-radius: 6px;
   font-size: 1rem;
   transition: border-color 0.2s;
@@ -98,11 +99,11 @@ input:focus {
 }
 
 /* Buttons */
-.submit-btn{
+.submit-btn {
   width: 100%;
   margin-bottom: 2rem;
   padding: 0.5rem 0;
-  background-color: #44679D;
+  background-color: #44679d;
   color: white;
   border: none;
   border-radius: 28px;
@@ -112,8 +113,8 @@ input:focus {
   transition: background-color 0.2s;
 }
 
-.submit-btn:hover{
-  background-color: #44679D;
+.submit-btn:hover {
+  background-color: #44679d;
 }
 
 .submit-btn:disabled {
@@ -122,7 +123,7 @@ input:focus {
 }
 
 /* Forgot Password */
-.forgot-password{
+.forgot-password {
   margin-bottom: 1rem;
   text-align: right;
 }
@@ -154,9 +155,9 @@ input:focus {
   margin: 0 auto;
   padding: 0.5rem 1.5rem;
   font-size: 1rem;
-  color: #FF0000;
+  color: #ff0000;
   background-color: white;
-  border: 1px solid #FF0000;
+  border: 1px solid #ff0000;
   border-radius: 28px;
   cursor: pointer;
   transition: all 0.2s;
@@ -169,7 +170,7 @@ input:focus {
 }
 
 .google-button:hover {
-  background-color: #FF0000;
+  background-color: #ff0000;
   color: white;
 }
 
@@ -178,9 +179,9 @@ input:focus {
   margin: 1rem auto 0;
   padding: 0.5rem 1.5rem;
   font-size: 1rem;
-  color: #06BC00;
+  color: #06bc00;
   background-color: white;
-  border: 1px solid #06BC00;
+  border: 1px solid #06bc00;
   border-radius: 28px;
   cursor: pointer;
   transition: all 0.2s;
@@ -193,7 +194,7 @@ input:focus {
 }
 
 .line-btn:hover {
-  background-color: #06BC00;
+  background-color: #06bc00;
   color: white;
 }
 
@@ -263,10 +264,9 @@ header .logo {
   /* ヘッダーの左右パディングと合わせる */
   /* border: 1px solid #272727; */
   border-radius: 21px;
-  background-color: #EAEAEA;
+  background-color: #eaeaea;
   color: #272727;
   font-size: 12px;
-
 }
 
 /* .search 内の img と p の調整 */
@@ -286,36 +286,35 @@ header .logo {
   line-height: 1;
 }
 
-
 .category {
   margin-right: auto;
   margin-left: auto;
 }
 
-.category-list, .category-tabs {
+.category-list,
+.category-tabs {
   display: flex;
   align-items: center;
   justify-content: space-around;
   margin: 23px 52px 19px 52px;
-  color: #44679D;
+  color: #44679d;
 
   font-family: Inter;
   font-size: 10px;
   font-style: normal;
   font-weight: 700;
   line-height: normal;
-  ;
 }
 
-.category-block,.category-btn {
+.category-block,
+.category-btn {
   text-align: center;
 }
 
 /* ここから募集リスト */
 .service {
-  padding-top: 25px;
-  padding-bottom: 25px;
-  background-color: #EFEFEF;
+  padding-top: 20px 16px 100px;
+  box-sizing: border-box;
 }
 
 .service-block {
@@ -387,7 +386,7 @@ header .logo {
 
 .service-text h2 {
   font-size: 12px;
-  text-align: left;   /* the global h2 rule centers text */
+  text-align: left; /* the global h2 rule centers text */
   margin: 4px 0 0;
 }
 
@@ -408,7 +407,7 @@ a.service-block:hover {
   bottom: 0;
   left: 0;
   width: 100%;
-  background-color: #44679D;
+  background-color: #44679d;
   display: flex;
   justify-content: center;
   padding: 10px 0 0;
@@ -436,9 +435,9 @@ a.service-block:hover {
   align-items: center;
   width: 100px;
   height: 100px;
-  background-color: #44679D;
+  background-color: #44679d;
   border-radius: 50%;
-  border: 6px solid #44679D;
+  border: 6px solid #44679d;
   font-size: 56px;
   color: #fffadc;
   text-decoration: none;
@@ -448,30 +447,30 @@ a.service-block:hover {
   transform: translateX(-50%);
 }
 
-.btn-right{
+.btn-right {
   margin-right: 10px;
 }
 
-.btn-left{
+.btn-left {
   margin-left: 10px;
 }
 
 /* 依頼を作成する（フォーム） */
-.newPost{
+.newPost {
   width: 90%;
   max-width: 520px;
   margin: 8px auto 130px;
 }
 
-.post-form{
+.post-form {
   width: 100%;
 }
 
-.post-form form > br{
-  display: none;   /* spacing now comes from the rules below, not <br> */
+.post-form form > br {
+  display: none; /* spacing now comes from the rules below, not <br> */
 }
 
-label{
+label {
   display: block;
   color: #272727;
   font-family: Inter;
@@ -482,31 +481,31 @@ label{
 }
 
 select,
-textarea{
+textarea {
   width: 100%;
   padding: 0.75rem;
-  background: #F2F2F2;
-  border: 1px solid #BEBEBE;
+  background: #f2f2f2;
+  border: 1px solid #bebebe;
   border-radius: 6px;
   font-size: 1rem;
   font-family: inherit;
   margin: 22px 0 0;
 }
 
-textarea{
+textarea {
   min-height: 100px;
   resize: vertical;
 }
 
-input[type="number"]{
+input[type="number"] {
   width: 110px;
 }
 
-input[type="date"]{
+input[type="date"] {
   width: 170px;
 }
 
-.post-form img{
+.post-form img {
   display: block;
   width: 100%;
   max-height: 200px;
@@ -515,7 +514,7 @@ input[type="date"]{
   margin-top: 12px;
 }
 
-.post-form .error{
+.post-form .error {
   margin-top: 12px;
   padding: 0.6rem 0.75rem;
   border-radius: 6px;
@@ -524,12 +523,12 @@ input[type="date"]{
   font-size: 14px;
 }
 
-.dates-group ul{
+.dates-group ul {
   list-style: none;
   margin-top: 8px;
 }
 
-.dates-group li{
+.dates-group li {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -538,16 +537,16 @@ input[type="date"]{
   font-size: 14px;
 }
 
-.post-form button[type="button"]{
+.post-form button[type="button"] {
   padding: 6px 14px;
-  border: 1px solid #44679D;
+  border: 1px solid #44679d;
   border-radius: 999px;
   background: #fff;
-  color: #44679D;
+  color: #44679d;
   cursor: pointer;
 }
 
-small{
+small {
   display: block;
   margin-top: 4px;
   color: #666;
@@ -568,7 +567,7 @@ small{
 }
 
 /* REQUEST DETAIL（投稿詳細ページ） */
-.request-detail { 
+.request-detail {
   padding: 16px;
 }
 .request-detail img {
@@ -610,7 +609,7 @@ small{
   border: 1px solid #c0392b;
 }
 
-.request-btn{
+.request-btn {
   display: block;
   margin: 60px auto 0;
   width: 173px;
@@ -619,7 +618,7 @@ small{
   font-size: 20px;
   font-weight: 700;
   border: none;
-  background: #44679D;
+  background: #44679d;
   border-radius: 6px;
 
   cursor: pointer;
@@ -627,7 +626,7 @@ small{
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  main{
+  main {
     max-width: 768px;
     width: 100%;
   }
@@ -638,27 +637,27 @@ small{
     width: calc(100% - 2rem);
   }
 
-    .auth-form {
-      background: none;
-      box-shadow: none;
-      padding: 0 1rem;
-      width: 100%;
-      max-width: 400px;
-      margin: 0 auto;
-    }
+  .auth-form {
+    background: none;
+    box-shadow: none;
+    padding: 0 1rem;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
 
-  .auth-logo{
+  .auth-logo {
     width: 20%;
     margin-top: 120px;
   }
 
-  .category-list{
+  .category-list {
     gap: 42px;
   }
 
-  .service{
+  .service {
     max-width: 768px;
-      width: 100%;
+    width: 100%;
   }
 }
 /* ===== 共通パーツ ===== */
@@ -689,8 +688,8 @@ small{
   flex-shrink: 0;
   border: none;
   border-radius: 50%;
-  background: #EAEAEA;
-  color: #44679D;
+  background: #eaeaea;
+  color: #44679d;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
@@ -722,7 +721,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #44679D;
+  outline: 2px solid #44679d;
   outline-offset: 2px;
 }
 
@@ -749,12 +748,12 @@ textarea:focus-visible {
 
 .btn-primary {
   border: none;
-  background: #44679D;
+  background: #44679d;
   color: #fff;
 }
 
 .btn-ghost {
-  border: 1px solid #BEBEBE;
+  border: 1px solid #bebebe;
   background: #fff;
   color: #444;
 }
@@ -775,7 +774,7 @@ textarea:focus-visible {
 .profile-top {
   position: relative;
   padding: 32px 16px 56px;
-  background: #44679D;
+  background: #44679d;
   color: #fffadc;
   text-align: center;
 }
@@ -787,7 +786,7 @@ textarea:focus-visible {
   border-radius: 50%;
   border: 3px solid #fffadc;
   background: #fff;
-  color: #44679D;
+  color: #44679d;
   font-size: 34px;
   font-weight: 700;
   display: grid;
@@ -825,7 +824,7 @@ textarea:focus-visible {
 
 .profile-stat strong {
   font-size: 22px;
-  color: #44679D;
+  color: #44679d;
   line-height: 1.2;
 }
 
@@ -864,7 +863,7 @@ textarea:focus-visible {
 
 .menu-row > span:last-child {
   font-size: 22px;
-  color: #44679D;
+  color: #44679d;
 }
 
 .logout-button {
@@ -885,7 +884,7 @@ textarea:focus-visible {
   height: 40px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #44679D;
+  background: #44679d;
   color: #fff;
   font-weight: 700;
   display: grid;
@@ -941,7 +940,7 @@ textarea:focus-visible {
   align-items: center;
   gap: 12px;
   padding: 10px 16px;
-  background: #44679D;
+  background: #44679d;
   color: #fff;
 }
 
@@ -1002,7 +1001,7 @@ textarea:focus-visible {
 }
 
 .sent p {
-  background: #44679D;
+  background: #44679d;
   color: #fff;
   border-bottom-right-radius: 4px;
 }
@@ -1034,7 +1033,7 @@ textarea:focus-visible {
   padding: 0 18px;
   border: none;
   border-radius: 999px;
-  background: #44679D;
+  background: #44679d;
   color: #fff;
   font-size: 14px;
   cursor: pointer;
@@ -1045,7 +1044,6 @@ textarea:focus-visible {
   cursor: not-allowed;
 }
 
-
 /* 投稿カード（縦型）：写真が上、情報が下 */
 .service-list {
   display: grid;
@@ -1054,7 +1052,7 @@ textarea:focus-visible {
   gap: 16px;
   max-width: 1000px;
   margin: 0 auto;
-  padding: 0n 16px;
+  padding: 0;
 }
 
 .service-block {
@@ -1065,7 +1063,9 @@ textarea:focus-visible {
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
-  transition: box-shadow 0.2s, transform 0.2s;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
 }
 
 a.service-block:hover {
@@ -1092,12 +1092,12 @@ a.service-block:hover {
   position: absolute;
   top: 10px;
   left: 10px;
-  bottom:auto;
+  bottom: auto;
   transform: none;
   padding: 2px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
-  color: #44679D;
+  color: #44679d;
   font-size: 11px;
 }
 
@@ -1119,5 +1119,36 @@ a.service-block:hover {
 .service-text h2 {
   margin-top: 8px;
   font-size: 16px;
-  color: #44679D;
+  color: #44679d;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #e53935;
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  font-weight: 700;
+}
+.chat-row {
+  position: relative;
+}
+.unread-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e53935;
+  margin-left: auto;
+  flex-shrink: 0;
 }
