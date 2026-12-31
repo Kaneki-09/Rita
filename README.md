@@ -1,47 +1,42 @@
-# Rita（リタ）
+<a id="ja"></a>
 
-🇯🇵 日本語 | [🇬🇧 English](#rita-1)
+**日本語** | [English](#en)
 
-助けが必要な人と、スキルや物・スペースを提供できる人をつなぐコミュニティ Web アプリです。スマートフォン向け（モバイルファースト）に、React と Firebase で作りました。
+# Rita
+
+地域の「お手伝い」「スキル提供」「物・スペースの貸し出し」を投稿して、近くの人とチャットでつながれる、モバイルファーストのコミュニティ Web アプリです。
 
 **デモ:** https://rita-inky.vercel.app
-_（スマートフォンの画面幅での表示をおすすめします）_
 
-> これは最初のバージョンで、チーム開発で作りました。今後も改善を続ける予定です。
+|                         ホーム                         |                              依頼作成                              |                         チャット                         |                         マイページ                          |
+| :----------------------------------------------------: | :----------------------------------------------------------------: | :------------------------------------------------------: | :---------------------------------------------------------: |
+| <img src="docs/home.png" width="180" alt="ホーム画面"> | <img src="docs/create-request.png" width="180" alt="依頼作成画面"> | <img src="docs/chat.png" width="180" alt="チャット画面"> | <img src="docs/dashboard.png" width="180" alt="マイページ"> |
 
 ## 主な機能
 
-- メールアドレスまたは Google でのログイン・新規登録
-- メールによるパスワード再設定
-- 依頼の作成（カテゴリ、内容、金額、所要時間、場所、日程、詳細）
-- 最新の依頼の一覧表示、カテゴリでの絞り込み、キーワード検索
-- 依頼の詳細ページ（自分の投稿は削除できます）
-- 依頼ごとのチャット（投稿者に連絡でき、チャット一覧もあります）
-- マイページ（プロフィール、投稿数、自分の投稿）
+- メール登録・ログイン、パスワード再設定
+- 依頼の投稿・一覧・カテゴリ別表示・キーワード検索
+- 依頼の詳細ページ、投稿者のみ削除可能
+- 依頼ごとの 1 対 1 チャット(リアルタイム)
+- チャット一覧と未読バッジ
+- マイページ(自分の投稿数・投稿一覧)
 
-## 使用技術
+## 技術スタック
 
-- React（Vite）、React Router
-- Firebase Authentication
-- Cloud Firestore（投稿とチャット、リアルタイム更新）
-- Vercel でデプロイ
+React (Vite) / React Router / Firebase (Authentication, Firestore) / react-firebase-hooks / Vercel
 
 ## 担当した部分
 
-**チーム開発のとき**
-
-- ログイン画面と Firebase Authentication によるログイン機能
-- Cloud Firestore との連携（投稿とメッセージの取得）
-- チャット機能（一部のみ完成）
-- Git と GitHub を使ったチーム開発
-
-**チーム開発の後（個人で改善）**
-
-- 投稿データの処理を `services/posts.js` にまとめ、画面ごとの重複をなくした
-- 依頼ごとのチャット（チャット一覧、最新50件の表示）
-- マイページ、自分の投稿一覧、投稿の削除
-- ルーティングの修正（パスワード再設定、未定義のアドレスの対応、Vercel での再読み込み）
-- Firestore のセキュリティルールの見直し
+- チーム開発のとき:
+  - ログイン画面と Firebase Authentication によるログイン機能
+  - Cloud Firestore との連携（投稿とメッセージの取得）
+  - チャット機能（一部のみ完成）
+  - Git と GitHub を使ったチーム開発
+- チーム開発の後（個人で改善）:
+  - Firestore セキュリティルールの作成(投稿は投稿者のみ編集・削除、チャットは参加者のみ閲覧)
+  - 依頼ごとのチャット設計(`chats/{postId_uid}` とサブコレクション `messages`)
+  - 未読バッジ、ルーティングの整理、Vercel での SPA 設定
+  - 認証エラーの日本語化
 
 ## セットアップ
 
@@ -51,7 +46,7 @@ cd Rita
 npm install
 ```
 
-プロジェクトのルートに `.env` ファイルを作り、自分の Firebase プロジェクトの設定を書きます。
+プロジェクト直下に `.env` を作成し、Firebase の設定値を入れます(`.env` は Git に含めないでください)。
 
 ```
 VITE_FIREBASE_API_KEY=
@@ -60,95 +55,72 @@ VITE_FIREBASE_PROJECT_ID=
 VITE_FIREBASE_STORAGE_BUCKET=
 VITE_FIREBASE_MESSAGING_SENDER_ID=
 VITE_FIREBASE_APP_ID=
-VITE_FIREBASE_MEASUREMENT_ID=
 ```
-
-アプリを起動します。
 
 ```bash
 npm run dev
 ```
 
-Firebase コンソールで **Authentication**（メール/パスワードと Google）を有効にし、**Firestore** データベースを作成してください。写真のアップロードには Cloud Storage が必要ですが、デモでは設定していないため、写真なしで投稿されます。
-
-## フォルダ構成
-
-```
-src/
-  pages/        画面（ホーム、依頼作成、詳細、マイページなど）
-  components/   共通パーツ（ヘッダー、フッター、カード、チャット）
-  services/     Firebase の処理（投稿、チャット、認証）
-  hooks/        データ取得（usePosts、useMyPosts、useAuth）
-```
+Firestore のルールは `firestore.rules` にあります。Firebase コンソールで公開してください。Vercel にデプロイする場合は、Authentication → 設定 → 承認済みドメインにデプロイ先のドメインを追加します。
 
 ## 既知の制限
 
-- Cloud Storage を設定するまで、写真のアップロードは使えません
-- チャットはテキストのみで、既読や通知はありません
-- LINE と Apple のログインボタンはまだ動作しません
-- 画面は日本語のみです
-
-## スクリーンショット
-
-<!-- TODO: 2〜3枚追加してください。例:
-![ホーム](docs/home.png) -->
+- 画像アップロードは無効です(Firebase Storage は Blaze プランが必要なため)。
+- プッシュ通知はなく、アプリ内の未読バッジのみです。
+- LINE / Apple ログインのボタンは見た目のみです。
+- 一部の広告ブロッカーが Firestore のリアルタイム接続を遮断し、チャットが表示されない場合があります。
 
 ---
 
+<a id="en"></a>
+
+[日本語](#ja) | **English**
+
 # Rita
 
-[🇯🇵 日本語](#rita（リタ）) | 🇬🇧 English
+A mobile-first community web app where people post requests for help, skills, or items and spaces to lend, then connect with neighbors through chat.
 
-A community web app where people post requests for help and offer skills, services or things to lend, and contact each other by chat. Built mobile-first with React and Firebase.
+**Demo:** https://rita-inky.vercel.app
 
-**Live demo:** https://rita-inky.vercel.app
-_(Best viewed at phone width. The interface is in Japanese.)_
-
-> This is the first version of the app, built as a team project. I plan to keep improving it.
+|                          Home                           |                               Create request                                |                          Chat                           |                         Dashboard                          |
+| :-----------------------------------------------------: | :-------------------------------------------------------------------------: | :-----------------------------------------------------: | :--------------------------------------------------------: |
+| <img src="docs/home.png" width="180" alt="Home screen"> | <img src="docs/create-request.png" width="180" alt="Create request screen"> | <img src="docs/chat.png" width="180" alt="Chat screen"> | <img src="docs/dashboard.png" width="180" alt="Dashboard"> |
 
 ## Features
 
-- Sign up and log in with email and password, or with Google
-- Password reset by email
-- Create a request (category, description, price, time, place, dates and details)
-- Browse the latest requests, filter by category, and search by keyword
-- Request detail page, with delete for your own posts
-- Chat per request: contact the person who posted, with a chat inbox
-- Dashboard with your profile, post count and your own posts
+- Email sign-up, login, and password reset
+- Create, list, filter by category, and search requests
+- Request detail page; only the author can delete
+- One-to-one real-time chat per request
+- Chat inbox with an unread badge
+- Dashboard with your own posts
 
 ## Tech stack
 
-- React (Vite) and React Router
-- Firebase Authentication
-- Cloud Firestore (posts and chats, with live updates)
-- Deployed on Vercel
+React (Vite) / React Router / Firebase (Authentication, Firestore) / react-firebase-hooks / Vercel
 
 ## My part
 
-**During the team project**
+- During the team project:
+  -Login screen and login with Firebase Authentication
+  - Cloud Firestore integration (reading posts and messages)
+  - Chat feature (partly completed)
+  - Team development with Git and GitHub
+- After the team project (my own improvements):
+  - Wrote the Firestore security rules (posts editable only by the author, chats readable only by participants)
+  - Designed per-request chat (`chats/{postId_uid}` with a `messages` subcollection)
+  - Added the unread badge, cleaned up routing, and set up the Vercel SPA rewrite
+  - Localized authentication error messages
 
-- Login screen and login with Firebase Authentication
-- Cloud Firestore integration (reading posts and messages)
-- Chat feature (partly completed)
-- Team development with Git and GitHub
-
-**After the team project (my own improvements)**
-
-- Moved post handling into `services/posts.js` to remove duplicate code across screens
-- Chat per request (chat inbox, newest 50 messages shown)
-- Dashboard, "my posts" list and deleting your own posts
-- Routing fixes (password reset, unknown addresses, page refresh on Vercel)
-- Reviewed the Firestore security rules
-
-## Getting started
+## Setup
 
 ```bash
-git clone https://github.com/Kaneki-09/Rita.git
+git https://github.com/Kaneki-09/Rita.git
 cd Rita
 npm install
 ```
 
-Create a `.env` file in the project root with your own Firebase project settings:
+Create a `.env` file in the project root with your Firebase config (never commit it):
 
 ```
 VITE_FIREBASE_API_KEY=
@@ -157,35 +129,17 @@ VITE_FIREBASE_PROJECT_ID=
 VITE_FIREBASE_STORAGE_BUCKET=
 VITE_FIREBASE_MESSAGING_SENDER_ID=
 VITE_FIREBASE_APP_ID=
-VITE_FIREBASE_MEASUREMENT_ID=
 ```
-
-Then start the app:
 
 ```bash
 npm run dev
 ```
 
-In the Firebase console, enable **Authentication** (Email/Password and Google) and create a **Firestore** database. Photo upload also needs Cloud Storage, which is not set up in the demo, so requests are posted without photos.
-
-## Project structure
-
-```
-src/
-  pages/        screens (home, new request, detail, dashboard...)
-  components/   shared parts (header, footer, cards, chat)
-  services/     Firebase calls (posts, chats, auth)
-  hooks/        data hooks (usePosts, useMyPosts, useAuth)
-```
+The Firestore rules are in `firestore.rules`; publish them in the Firebase console. When deploying to Vercel, add the deployed domain under Authentication → Settings → Authorized domains.
 
 ## Known limitations
 
-- Photo upload is turned off until Cloud Storage is set up
-- Chat is text only, with no read receipts or notifications
-- The LINE and Apple sign-in buttons are placeholders
-- The interface is Japanese only
-
-## Screenshots
-
-<!-- TODO: add 2 or 3 screenshots, for example:
-![Home](docs/home.png) -->
+- Image upload is disabled (Firebase Storage requires the Blaze plan).
+- There are no push notifications, only the in-app unread badge.
+- The LINE and Apple login buttons are visual placeholders.
+- Some ad blockers block Firestore's real-time connection, which can leave the chat empty.
